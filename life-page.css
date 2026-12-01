@@ -441,3 +441,26 @@
  .lf-v2-page .lf-v2-map-layout.is-detail-open .lf-v2-spotlight{margin:0 10px;padding:20px 10px}
  .lf-v2-map-layout.is-detail-open .lf-v2-spotlight h4{font-size:clamp(33px,8vw,52px)}
 }
+
+
+/* Fix selected-location notes to the visible viewport center rather than the giant globe's vertical center. */
+@media(min-width:951px){
+ .lf-v2-page .lf-v2-map-layout.is-detail-open .lf-v2-spotlight{
+  position:fixed;
+  top:50vh;
+  top:50dvh;
+  right:max(24px,calc((100vw - 1240px)/2));
+  left:auto;
+  width:min(440px,calc(100vw - 64px));
+  max-width:none;
+  max-height:calc(100vh - 150px);
+  max-height:calc(100dvh - 150px);
+  margin:0;
+  padding:24px 18px 24px 25px;
+  transform:translateY(-50%);
+  animation:none;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  z-index:45;
+ }
+}
