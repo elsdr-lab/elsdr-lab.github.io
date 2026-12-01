@@ -409,3 +409,35 @@
  .lf-v2-map-layout.is-detail-open .lf-v2-map-wrap{justify-content:center;overflow:hidden}
  .lf-v2-map-layout.is-detail-open .lf-v2-map{transform:none;width:min(400px,82vw);height:auto;aspect-ratio:1}
 }
+
+
+/* Selected location editorial redesign: no floating card; content sits directly beside globe. */
+@media(min-width:951px){
+ .lf-v2-map-layout.is-detail-open{grid-template-columns:minmax(0,1.06fr) minmax(345px,.94fr);column-gap:clamp(32px,4vw,68px);align-items:center}
+ .lf-v2-map-layout.is-detail-open .lf-v2-spotlight{align-self:center;margin:34px 0 34px -5px;max-width:100%;position:relative;z-index:5}
+}
+.lf-v2-page .lf-v2-map-layout.is-detail-open .lf-v2-spotlight{
+ border:0;border-radius:0;box-shadow:none;background:#f5f5ef;
+ padding:18px 0 20px 22px;animation:lf-v2-spotlight-in .45s ease both
+}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-top{padding-bottom:16px;border-bottom:1px solid #b9c9bd}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-top>span{letter-spacing:1.8px;font-size:10px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-top button{border:0;background:transparent;border-radius:0;width:36px;height:36px;font-size:15px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-eyebrow{margin-top:34px;color:#829687;font-size:10px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight h4{font-size:clamp(40px,4.6vw,68px);font-weight:500;letter-spacing:-2.5px;line-height:1.02;margin:15px 0 14px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-meta{font-size:11px;letter-spacing:.15px;margin-bottom:27px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entries{gap:22px;border-top:1px solid #cbd6ca}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-record{border:0;padding:0 0 20px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entry{display:flex;flex-wrap:wrap;gap:5px 15px;align-items:baseline;border:0;padding:20px 0 12px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entry strong{flex:1 1 60%;font-size:16px;line-height:1.5}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entry small{flex:1 0 100%;margin-left:0;color:#7d9180;font-size:10px;letter-spacing:.3px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entry:hover{background:transparent}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-entry:hover strong{text-decoration:underline;text-underline-offset:4px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-cover{border-radius:0;aspect-ratio:16/10;object-fit:contain;background:#e5e9e3}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-gallery{gap:11px;padding:0}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-thumbs{gap:8px}
+.lf-v2-map-layout.is-detail-open .lf-v2-spotlight-thumb{border-radius:0;flex-basis:73px;width:73px;height:53px}
+@media(max-width:950px){
+ .lf-v2-page .lf-v2-map-layout.is-detail-open .lf-v2-spotlight{margin:0 10px;padding:20px 10px}
+ .lf-v2-map-layout.is-detail-open .lf-v2-spotlight h4{font-size:clamp(33px,8vw,52px)}
+}
