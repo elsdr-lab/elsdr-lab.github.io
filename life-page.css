@@ -464,3 +464,21 @@
   z-index:45;
  }
 }
+
+
+/* Focus mode: center the selected marker and floating notes at the same viewport height. */
+@media(min-width:951px){
+ .lf-v2-page .lf-v2-map-layout.is-detail-open .lf-v2-map{
+  position:fixed;
+  top:50vh;
+  top:50dvh;
+  left:max(24px,calc((100vw - 1240px)/2));
+  transform:translate(-36%,-50%);
+  z-index:2;
+  transition:none;
+ }
+}
+/* Nonselected pins recede into neutral grey while the place panel is open. */
+.lf-v2-map-layout.is-detail-open .lf-globe-point.is-muted .lf-globe-halo{fill:#c9d0cb;fill-opacity:.13;stroke:#bbc5bd;stroke-opacity:.55;filter:none}
+.lf-v2-map-layout.is-detail-open .lf-globe-point.is-muted .lf-globe-core{stroke:#edf0ed;stroke-width:1.5;filter:none;opacity:.55}
+.lf-v2-map-layout.is-detail-open .lf-globe-point.is-selected .lf-globe-core{filter:drop-shadow(0 0 7px rgba(212,224,112,.9));stroke-width:3}
