@@ -384,7 +384,9 @@ async function initializeMap(){
     const show=d3.geoDistance([p.lon,p.lat],[-projection.rotate()[0],-projection.rotate()[1]])<Math.PI/2-.02&&(state.region==="all"||p.group===state.region);
     const dot=d3.select(this);dot.style("display",show?"":"none");
     if(show){const xy=projection([p.lon,p.lat]);dot.attr("transform","translate("+xy[0]+","+xy[1]+")");}
-    dot.classed("is-selected",p.id===state.placeId);
+    const selected=p.id===state.placeId,muted=!!state.placeId&&!selected;
+    dot.classed("is-selected",selected).classed("is-muted",muted);
+    dot.select(".lf-globe-core").attr("fill",muted?"#9baaa1":mapKinds[mapKindForPlace(p)].color);
    });
   }
   function select(id,fly=true){
@@ -411,7 +413,7 @@ async function initializeMap(){
    const r=projection.rotate();projection.rotate([r[0]+event.dx*.32,Math.max(-80,Math.min(80,r[1]-event.dy*.32)),0]);draw();holdUntil=Date.now()+4000;
   }).on("end",()=>{setTimeout(()=>{dragMoved=false;},80);}));
   projection.rotate([-25,-13,0]);draw();
-  function tick(t){if(!node.isConnected)return;if(last&&Date.now()>holdUntil){const r=projection.rotate();projection.rotate([r[0]+Math.min(32,t-last)*.006,r[1],0]);draw();}last=t;requestAnimationFrame(tick);}
+  function tick(t){if(!node.isConnected)return;if(last&&!state.placeId&&Date.now()>holdUntil){const r=projection.rotate();projection.rotate([r[0]+Math.min(32,t-last)*.006,r[1],0]);draw();}last=t;requestAnimationFrame(tick);}
   requestAnimationFrame(tick);
   map={invalidateSize:draw,select,reset(){holdUntil=Date.now()+1400;projection.rotate(state.region==="korea"?[-127,-37,0]:state.region==="overseas"?[-15,-27,0]:[-25,-13,0]);draw();},updateVisible:draw};
   placeButtons();
