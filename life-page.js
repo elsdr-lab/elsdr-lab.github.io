@@ -396,6 +396,16 @@ async function initializeMap(){
   }
   dots.on("click",(ev,p)=>{ev.stopPropagation();if(!dragMoved)locationSelection(p.id,{fly:true});});
   dots.on("keydown",(ev,p)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();locationSelection(p.id,{fly:true});}});
+  // Mouse wheel zooms the actual orthographic globe, not the whole page.
+  // Keep zoom bounded so points remain selectable and the map can be restored.
+  svg.on("wheel",event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   const next=projection.scale()*Math.exp(-event.deltaY*.0011);
+   projection.scale(Math.max(175,Math.min(850,next)));
+   holdUntil=Date.now()+4500;
+   draw();
+  },{passive:false});
   svg.call(d3.drag().on("start",()=>{dragMoved=false;holdUntil=Date.now()+4500;}).on("drag",event=>{
    if(Math.abs(event.dx)+Math.abs(event.dy)>1)dragMoved=true;
    const r=projection.rotate();projection.rotate([r[0]+event.dx*.32,Math.max(-80,Math.min(80,r[1]-event.dy*.32)),0]);draw();holdUntil=Date.now()+4000;
