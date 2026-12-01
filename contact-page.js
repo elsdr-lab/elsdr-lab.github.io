@@ -68,7 +68,7 @@
        '<h4>'+escape(item.title)+'</h4><p>'+escape(item.type||"")+(item.deadline?" · 지원기한 "+escape(item.deadline):"")+'</p></div>'+
        (href?'<a href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">공고 확인 ↗</a>':"")+
      '</article>';
-   }).join("")+'</div>':'<div class="ct-v2-empty"><strong>현재 확인된 모집 공고가 없습니다.</strong><p>모집 중이 아니라는 확정 안내는 아니며, 최신 모집 여부는 연구실에 문의해 주세요.</p></div>';
+   }).join("")+'</div>':'<div class="ct-v2-empty"><strong>현재 확인된 모집 공고가 없습니다.</strong></div>';
  }
  function renderHistory(){
    const el=$("#ct-v2-recruitment-history");if(!el)return;
