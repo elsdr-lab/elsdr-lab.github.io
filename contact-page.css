@@ -245,3 +245,31 @@
 .ct-v2-page .ct-v2-contact-list-row>span small{display:block;margin-top:5px;font-size:11px;letter-spacing:0;font-weight:500;color:#829587}
 .ct-v2-page .ct-v2-contact-list-row>a{width:max-content;max-width:100%;font-size:15px;font-weight:600;color:#32543c;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 @media(max-width:690px){.ct-v2-page .ct-v2-contact-list{padding:10px 18px}.ct-v2-page .ct-v2-contact-list-row{grid-template-columns:1fr;gap:6px;min-height:0;padding:15px 0}}
+
+
+/* Integrate Location map, address and contacts in one compact connected panel. */
+@media(min-width:801px){
+ .ct-v2-page .ct-location .ct-section-heading{margin-bottom:24px}
+ .ct-v2-page .ct-v2-location-unified{border:1px solid #c9d7ca;background:#f2f5f0}
+ .ct-v2-page .ct-v2-location-unified .ct-location-panel{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:transparent}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell{min-height:300px;height:300px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell iframe{min-height:0;height:calc(100% - 58px);flex:1}
+ .ct-v2-page .ct-v2-location-unified .ct-location-info{padding:24px clamp(20px,3vw,38px);justify-content:center}
+ .ct-v2-page .ct-v2-location-unified .ct-location-info h3{font-size:clamp(23px,2.55vw,33px);line-height:1.15;margin:10px 0 16px}
+ .ct-v2-page .ct-v2-location-unified .ct-location-info dl>div{padding:8px 0}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-heading{padding:14px 30px 0;border:0;border-top:1px solid #c9d7ca;background:#f6f7f3;align-items:center}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-grid{margin:0;border:0;background:#f6f7f3}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:6px 30px 15px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list-row{grid-template-columns:minmax(100px,.7fr) minmax(0,1fr);gap:10px;min-height:48px;padding:10px 0}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list-row:nth-last-child(2){border-bottom:0}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list-row>a{font-size:12px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list-row>span{font-size:9px;letter-spacing:.6px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-list-row>span small{font-size:9px}
+}
+@media(max-width:800px){
+ .ct-v2-page .ct-v2-location-unified{border:1px solid #c9d7ca;background:#f6f7f3}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell{min-height:250px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell iframe{min-height:210px}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-heading{padding:20px 18px 8px;border-top:1px solid #c9d7ca;border-bottom:0}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-contact-grid{border:0;margin:0}
+}
