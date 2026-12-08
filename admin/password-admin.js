@@ -78,7 +78,14 @@ function decode(content){const bytes=Uint8Array.from(atob(content.replace(/\s/g,
 function encode(text){const bytes=new TextEncoder().encode(text);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)}
 function parse(source,config){const match=new RegExp('window\\.'+config.variable+'\\s*=\\s*').exec(source);if(!match)throw Error('자료 형식이 변경되어 불러올 수 없습니다.');const start=match.index+match[0].length;const json=source.slice(start).trim().replace(/;\s*$/,'');return {data:JSON.parse(json),prefix:source.slice(0,start)}}
 function serialize(){return current.prefix+JSON.stringify(current.data,null,2).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'}
-async function load(config,force=false){if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 변경을 버리고 이동할까요?'))return;const serial=++loadId;selected=config;dirty=false;current=null;controls();$('editor').replaceChildren();$('editor').setAttribute('aria-busy','true');$('page-title').textContent=config.label;$('page-description').textContent=config.description;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===config.id?'page':'false'));message('자료를 불러오는 중입니다.');try{let entry=!force&&cache.get(config.file);if(!entry){const file=await request('/contents/'+config.file+'?ref=main');entry={...parse(decode(file.content),config),sha:file.sha};cache.set(config.file,structuredClone(entry))}if(serial!==loadId)return;current=structuredClone(entry);if(config.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.reset();render();message(token?'수정 후 변경 내용 저장을 누르세요. 저장하면 공개 홈페이지에 반영됩니다.':'읽기 모드입니다. 자료를 확인할 수 있으며, 수정·저장은 GitHub 연결 후 가능합니다.')}catch(e){if(serial===loadId)message(e.message,true)}finally{if(serial===loadId){$('editor').setAttribute('aria-busy','false');controls()}}}
+async function load(config,force=false){if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 변경을 버리고 이동할까요?'))return;const serial=++loadId;selected=config;dirty=false;current=null;controls();$('editor').replaceChildren();$('editor').setAttribute('aria-busy','true');$('page-title').textContent=config.label;$('page-description').textContent=config.description;
+ const target=sitemapTarget[config.id];
+ const crumb=$('page-breadcrumb');
+ if(crumb)crumb.textContent=target?target.group+' / '+target.name:'ELSDR / CONTENT MANAGEMENT';
+ const direct=$('page-source-link');
+ if(direct)direct.href=target?'../#/'+target.path:'../';
+ document.querySelectorAll('#navigation button[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===config.id?'page':'false'));
+ if(target){const parent=document.querySelector('#navigation details[data-section="'+target.group+'"]');if(parent)parent.open=true;}message('자료를 불러오는 중입니다.');try{let entry=!force&&cache.get(config.file);if(!entry){const file=await request('/contents/'+config.file+'?ref=main');entry={...parse(decode(file.content),config),sha:file.sha};cache.set(config.file,structuredClone(entry))}if(serial!==loadId)return;current=structuredClone(entry);if(config.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.reset();render();message(token?'수정 후 변경 내용 저장을 누르세요. 저장하면 공개 홈페이지에 반영됩니다.':'읽기 모드입니다. 자료를 확인할 수 있으며, 수정·저장은 GitHub 연결 후 가능합니다.')}catch(e){if(serial===loadId)message(e.message,true)}finally{if(serial===loadId){$('editor').setAttribute('aria-busy','false');controls()}}}
 function blank(value,key=''){if(Array.isArray(value))return [];if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,blank(v,k)]));if(key==='id')return 'record-'+crypto.randomUUID().slice(0,8);if(key==='year')return new Date().getFullYear();if(typeof value==='number')return 0;if(typeof value==='boolean')return false;if(['type','theme','group','category','status'].includes(key))return value;return ''}
 function careerDateKey(item){
  const value=String(item.period||item.year||"").trim();
@@ -262,7 +269,68 @@ $('disconnect').onclick=()=>{if(busy)return;if(dirty&&!confirm('저장하지 않
 $('reload').onclick=()=>load(selected,true);
 $('save').onclick=async()=>{if(!token||busy||!current||!dirty)return;try{if(selected.id==='career'){sortCareer(current.data.career);current.data.career.forEach(item=>delete item.periodKo)}validate(current.data);if(selected.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.validate(current.data)}catch(e){message(e.message,true);return}if(!confirm(selected.id==='research'?'연구성과 변경을 GitHub에 저장할까요? 공개 상태의 자료만 홈페이지에 표시됩니다.':'변경 내용을 저장하고 공개 홈페이지에 반영할까요?'))return;busy=true;controls();message('GitHub에 저장하는 중입니다. 페이지를 닫지 마세요.');try{const latest=await request('/contents/'+selected.file+'?ref=main');if(latest.sha!==current.sha)throw Error('다른 관리자가 이 자료를 수정했습니다. 입력 내용을 복사해 보관한 뒤 다시 불러오세요. 기존 자료는 덮어쓰지 않았습니다.');const saved=await request('/contents/'+selected.file,{method:'PUT',body:JSON.stringify({message:'Update '+selected.label+' from ELSDR admin',content:encode(serialize()),sha:current.sha,branch:'main'})});current.sha=saved.content.sha;dirty=false;cache.set(selected.file,structuredClone(current));if(selected.id==='career')render();message('저장했습니다. 홈페이지 반영에는 몇 분이 걸릴 수 있습니다.');const link=el('a','저장된 변경 기록 보기 ↗','saved-link');link.href=saved.commit.html_url;link.target='_blank';link.rel='noopener';$('status').append(link)}catch(e){message(e.message,true)}finally{busy=false;controls()}};
 async function uploadImage(file,object,key,input,onUploaded){if(!file||busy)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>4*1024*1024){message('4MB 이하의 PNG, JPG, WebP 사진을 선택하세요.',true);return}if(!confirm('이 사진을 공개 홈페이지 저장소에 업로드할까요?'))return;busy=true;controls();const originalToken=token;try{const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));const extension={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[file.type];const path=(key==='cover'?'assets/people/books/':selected.id==='professor'?'assets/people/professor-':'assets/uploads/')+crypto.randomUUID()+'.'+extension;await request('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload website photo',content:btoa(raw),branch:'main'})});if(token!==originalToken)return;object[key]=path;photoPreviews.set(path,'data:'+file.type+';base64,'+btoa(raw));input.value='';changed();if(onUploaded)onUploaded();message('사진을 업로드했습니다. 항목에도 적용하려면 변경 내용 저장을 누르세요.')}catch(e){message(e.message,true)}finally{busy=false;controls()}}
-for(const config of configs){const button=el('button',config.label);button.dataset.id=config.id;button.onclick=()=>load(config);$('navigation').append(button)}
+/* Admin navigation follows the public site map. View-only entries open the live page. */
+const siteMap=[
+ {title:'Home',items:[{id:'home',name:'첫 화면 / Home',path:'home'}]},
+ {title:'About',items:[
+  {name:'Vision',path:'about/vision'},
+  {name:'Identity',path:'about/identity'},
+  {name:'Research Themes',path:'about/themes'},
+  {name:'Research Approach',path:'about/approach'}]},
+ {title:'Research',items:[{id:'research',name:'Projects · Publications',path:'research'}]},
+ {title:'People',items:[
+  {id:'professor',name:'Professor / Profile',path:'people/professor'},
+  {id:'career',name:'Career & Activities',path:'people/professor/career'},
+  {id:'books',name:'Books',path:'people/professor/books'},
+  {id:'columns',name:'Newspaper Columns',path:'people/professor/books'},
+  {id:'essays',name:'Essays & Other Writings',path:'people/professor/books'},
+  {id:'researchers',name:'Researchers',path:'people/researchers'},
+  {id:'alumni',name:'Alumni Directory',path:'people/alumni'},
+  {id:'theses',name:'Thesis Archive',path:'people/alumni/theses'}]},
+ {title:'Study',items:[
+  {name:'Learning & Training',path:'study/learning'},
+  {id:'study',name:'Research Resources',path:'study/resources'}]},
+ {title:'Life at ELSDR',items:[
+  {id:'news',name:'News',path:'life/news'},
+  {id:'events',name:'Events',path:'life/events'},
+  {id:'activities',name:'Activities',path:'life/activities'}]},
+ {title:'Contact',items:[{id:'contact',name:'Location · Join Us',path:'contact/location'}]}
+];
+const sitemapTarget=Object.fromEntries(siteMap.flatMap(group=>group.items.filter(item=>item.id).map(item=>[item.id,{group:group.title,...item}])));
+const navigation=$('navigation');
+function makeSitemapNavigation(){
+ navigation.replaceChildren();
+ siteMap.forEach((group,index)=>{
+  const details=el('details',undefined,'admin-sitemap-group');
+  details.dataset.section=group.title;
+  details.open=index===0;
+  const title=el('summary',undefined,'admin-sitemap-title');
+  title.append(el('span',group.title));
+  title.append(el('span',String(group.items.length).padStart(2,'0'),'admin-sitemap-total'));
+  details.append(title);
+  const items=el('div',undefined,'admin-sitemap-items');
+  group.items.forEach(item=>{
+   const url='../#/'+item.path;
+   if(item.id){
+    const config=configs.find(entry=>entry.id===item.id);
+    if(!config)return;
+    const button=el('button',item.name,'admin-sitemap-button');
+    button.type='button';button.dataset.id=item.id;
+    button.title='콘텐츠 관리 화면 열기';
+    button.onclick=()=>{details.open=true;load(config);};
+    items.append(button);
+   }else{
+    const a=el('a',item.name+' ↗','admin-sitemap-readonly');
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    a.title='공개 페이지 보기 · 현재 관리자 입력 기능이 없는 고정 페이지입니다.';
+    items.append(a);
+   }
+  });
+  details.append(items);navigation.append(details);
+ });
+ navigation.append(el('p','↗ 표시: 공개 페이지 보기 (관리자 편집 미지원)','admin-sitemap-legend'));
+}
+makeSitemapNavigation();
 window.addEventListener('beforeunload',event=>{if(dirty||busy){event.preventDefault();event.returnValue=''}});
 $('github-login').disabled=false;
 $('github-login').onclick=async()=>{const password=$('token').value;$('token').value='';if(!password)return;try{const response=await fetch('https://elsdr-auth.elsdr501a.workers.dev/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});const result=await response.json();if(!response.ok||!result.session)throw Error(result.error||'로그인 실패');token='session:'+result.session;$('connection').textContent='관리자 연결됨';$('disconnect').hidden=false;$('connect-panel').open=false;if(current)render();message('관리자로 연결되었습니다.');}catch(e){message(e.message,true)}};
