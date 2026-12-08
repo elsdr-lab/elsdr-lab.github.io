@@ -273,3 +273,16 @@
  .ct-v2-page .ct-v2-location-unified .ct-v2-contact-heading{padding:20px 18px 8px;border-top:1px solid #c9d7ca;border-bottom:0}
  .ct-v2-page .ct-v2-location-unified .ct-v2-contact-grid{border:0;margin:0}
 }
+
+
+/* Tighten Contact section rhythm: Location → Join Us and Research Opportunities. */
+.ct-v2-page .ct-section.ct-location+.ct-section.ct-join{margin-top:38px}
+.ct-v2-page .ct-join>.ct-section-heading{margin-bottom:22px}
+.ct-v2-page .ct-v2-join-sections>.ct-v2-join-item{padding-top:24px;padding-bottom:24px;gap:26px}
+.ct-v2-page .ct-v2-join-sections>.ct-v2-join-item .ct-v2-join-head h3{margin-top:12px}
+.ct-v2-page .ct-v2-join-sections>.ct-v2-join-item .ct-v2-opportunity-row{padding-top:16px;padding-bottom:16px}
+@media(max-width:800px){
+ .ct-v2-page .ct-section.ct-location+.ct-section.ct-join{margin-top:26px}
+ .ct-v2-page .ct-join>.ct-section-heading{margin-bottom:16px}
+ .ct-v2-page .ct-v2-join-sections>.ct-v2-join-item{padding-top:18px;padding-bottom:20px;gap:16px}
+}
