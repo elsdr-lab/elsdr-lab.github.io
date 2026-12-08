@@ -225,3 +225,9 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
  #about-page #about-themes .ab-landscape-grid{margin-top:19px}
  #about-page #about-themes .ab-landscape-grid>div{padding:12px 10px;gap:6px}
 }
+
+
+/* Continue the Research Approach sage background through the closing gap above the dark end panel. */
+#about-page{background:#e9ece5}
+#about-page #about-approach.ab-section{background:#e9ece5}
+#about-page #about-approach + .ab-end{margin-top:0}
