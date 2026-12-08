@@ -36,7 +36,6 @@
    if(contacts.professorPhone)assignLink("ct-v2-professor-phone",contacts.professorPhone,phoneTo(contacts.professorPhone));
    if(contacts.labEmail){
      assignLink("ct-v2-apply-email","Research inquiry by email",mailTo(contacts.labEmail,"ELSDR Research Inquiry"));
-     assignLink("ct-v2-inquiry-link","Contact the lab",mailTo(contacts.labEmail,"ELSDR Research Inquiry"));
    }
    const iframe=$(".ct-v2-map-shell iframe"),map=$("#ct-v2-map-link");
    if(loc.mapSearch&&iframe&&map){
