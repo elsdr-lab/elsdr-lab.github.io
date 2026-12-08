@@ -169,3 +169,25 @@
  .ct-v2-page .ct-v2-join-hero .ct-join-statement p{grid-column:1;grid-row:3}
  .ct-v2-page .ct-v2-join-hero .ct-join-research{grid-column:1;grid-row:4;justify-self:start}
 }
+
+
+/* Present How to Apply and Open Positions side by side on desktop. */
+.ct-v2-page .ct-v2-join-side-by-side{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
+ border-bottom:1px solid #c1d1c3;
+}
+.ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item{
+ display:block;min-width:0;padding:38px clamp(18px,2.4vw,34px) 45px;
+ border-bottom:0;
+}
+.ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item:first-child{padding-left:7px;border-right:1px solid #c1d1c3}
+.ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item:last-child{padding-right:7px}
+.ct-v2-page .ct-v2-join-side-by-side .ct-v2-join-head{margin-bottom:25px}
+.ct-v2-page .ct-v2-join-side-by-side .ct-v2-join-head h3{font-size:clamp(25px,2.55vw,36px);margin-top:12px}
+.ct-v2-page .ct-v2-join-side-by-side .ct-v2-join-head h3 br{display:none}
+.ct-v2-page .ct-v2-join-side-by-side .ct-v2-join-body{min-width:0}
+@media(max-width:800px){
+ .ct-v2-page .ct-v2-join-side-by-side{grid-template-columns:1fr}
+ .ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item{padding:30px 7px 35px!important}
+ .ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item:first-child{border-right:0;border-bottom:1px solid #c1d1c3}
+}
