@@ -277,3 +277,18 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
 #about-page .ab-themes .ab-theme-keywords>span{display:inline-flex;align-items:center;border:1px solid rgba(83,109,94,.25);padding:6px 10px;border-radius:0;gap:0}
 #about-page .ab-themes .ab-theme-keywords>span span.ds-ko{display:inline;border:0!important;outline:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit;line-height:inherit;letter-spacing:inherit}
 #about-page .ab-themes .ab-theme-keywords{gap:6px}
+
+
+/* Match the two vertical gaps between Research Approach content groups. */
+@media(min-width:769px){
+ #about-page #about-approach .ab-process{margin-bottom:0}
+ #about-page #about-approach .ab-methods-grid{margin-bottom:0}
+ #about-page #about-approach .ab-process + .ab-content-heading,
+ #about-page #about-approach .ab-methods-grid + .ab-content-heading{margin-top:32px;margin-bottom:12px}
+}
+@media(max-width:768px){
+ #about-page #about-approach .ab-process{margin-bottom:0}
+ #about-page #about-approach .ab-methods-grid{margin-bottom:0}
+ #about-page #about-approach .ab-process + .ab-content-heading,
+ #about-page #about-approach .ab-methods-grid + .ab-content-heading{margin-top:25px;margin-bottom:12px}
+}
