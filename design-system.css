@@ -292,3 +292,16 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
  #about-page #about-approach .ab-process + .ab-content-heading,
  #about-page #about-approach .ab-methods-grid + .ab-content-heading{margin-top:25px;margin-bottom:12px}
 }
+
+
+/* Fine-tune About transitions: less space after Identity, more after Research Themes. */
+@media(min-width:769px){
+ #about-page #about-identity.ab-section{padding-bottom:34px}
+ #about-page #about-themes.ab-section{padding-top:44px;padding-bottom:39px!important}
+ #about-page #about-approach.ab-section{padding-top:38px}
+}
+@media(max-width:768px){
+ #about-page #about-identity.ab-section{padding-bottom:24px}
+ #about-page #about-themes.ab-section{padding-top:31px;padding-bottom:26px!important}
+ #about-page #about-approach.ab-section{padding-top:32px}
+}
