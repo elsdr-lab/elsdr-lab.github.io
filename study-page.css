@@ -101,3 +101,14 @@
 
 /* Study section headings: one line where desktop width permits. */
 @media(min-width:769px){.st-v2-page #v2-study-learning-title,.st-v2-page #v2-study-resources-title{white-space:nowrap}}
+
+
+/* Compact transition between Learning & Training and Research Resources. */
+@media(min-width:769px){
+ .st-v2-page #v2-study-learning{padding-bottom:36px!important}
+ .st-v2-page #v2-study-resources{padding-top:32px!important}
+}
+@media(max-width:768px){
+ .st-v2-page #v2-study-learning{padding-bottom:26px!important}
+ .st-v2-page #v2-study-resources{padding-top:24px!important}
+}
