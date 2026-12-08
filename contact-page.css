@@ -191,3 +191,26 @@
  .ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item{padding:30px 7px 35px!important}
  .ct-v2-page .ct-v2-join-side-by-side>.ct-v2-join-item:first-child{border-right:0;border-bottom:1px solid #c1d1c3}
 }
+
+
+/* Contact Information as a single vertically flowing box, not two side-by-side cards. */
+.ct-v2-page .ct-v2-contact-grid{
+ display:block!important;
+ grid-template-columns:none!important;
+ gap:0!important;
+ border:1px solid #c9d7ca;
+ background:#f6f7f3;
+}
+.ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card{
+ display:block;
+ width:100%;
+ border:0!important;
+ background:transparent;
+ padding:26px 32px;
+}
+.ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card+.ct-v2-contact-card{
+ border-top:1px solid #c9d7ca!important;
+ border-left:0!important;
+}
+.ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card h4{margin:12px 0 18px}
+@media(max-width:690px){.ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card{padding:22px 18px}}
