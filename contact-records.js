@@ -13,7 +13,7 @@ window.ELSDR_CONTACT_DATA={
     "roomEn": "Room 501A",
     "addressKo": "서울특별시 성북구 안암로 145",
     "addressEn": "145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea",
-    "mapSearch": "Korea University Life Science West Building"
+    "mapSearch": "고려대학교 생명과학관 서관, 서울 성북구 안암로 145"
   },
   "contacts": {
     "labEmail": "chlghwns0117@korea.ac.kr",
