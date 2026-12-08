@@ -98,3 +98,6 @@
  .st-v2-learning-card>p{margin-bottom:14px}
  .st-v2-resource-row{padding:17px 3px}
 }
+
+/* Study section headings: one line where desktop width permits. */
+@media(min-width:769px){.st-v2-page #v2-study-learning-title,.st-v2-page #v2-study-resources-title{white-space:nowrap}}
