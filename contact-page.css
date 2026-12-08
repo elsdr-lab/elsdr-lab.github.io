@@ -214,3 +214,23 @@
 }
 .ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card h4{margin:12px 0 18px}
 @media(max-width:690px){.ct-v2-page .ct-v2-contact-grid>.ct-v2-contact-card{padding:22px 18px}}
+
+
+/* Join Us — one Apply section: recruitment left, instructions right. */
+.ct-v2-page .ct-v2-apply-section{border-top:1px solid #c1d1c3;border-bottom:1px solid #c1d1c3;padding:34px 0 42px;scroll-margin-top:100px}
+.ct-v2-page .ct-v2-apply-heading{margin-bottom:26px}
+.ct-v2-page .ct-v2-apply-heading>span{font-size:10px;letter-spacing:1.5px;color:#688371;font-weight:700}
+.ct-v2-page .ct-v2-apply-heading h3{font-size:clamp(29px,3vw,43px);font-weight:500;line-height:1.15;color:#2a4633;margin:12px 0 0}
+.ct-v2-page .ct-v2-apply-heading h3 span{color:#8caab1}
+.ct-v2-page .ct-v2-apply-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.ct-v2-page .ct-v2-apply-column{min-width:0;padding:0 clamp(18px,2.5vw,38px)}
+.ct-v2-page .ct-v2-apply-column:first-child{padding-left:0;border-right:1px solid #c1d1c3}
+.ct-v2-page .ct-v2-apply-column:last-child{padding-right:0}
+.ct-v2-page .ct-v2-apply-column>h4{font-size:clamp(20px,2.15vw,28px);font-weight:500;color:#2a4633;margin:0 0 22px}
+.ct-v2-page .ct-v2-apply-instructions>p{font-size:13px;line-height:1.9;color:#647b6c;margin:0 0 20px}
+.ct-v2-page .ct-v2-apply-instructions .ct-v2-internal-links{margin-top:25px}
+@media(max-width:800px){
+ .ct-v2-page .ct-v2-apply-columns{grid-template-columns:1fr}
+ .ct-v2-page .ct-v2-apply-column{padding:0!important}
+ .ct-v2-page .ct-v2-apply-column:first-child{border-right:0;border-bottom:1px solid #c1d1c3;padding-bottom:32px!important;margin-bottom:30px}
+}
