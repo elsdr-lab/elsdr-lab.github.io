@@ -286,3 +286,11 @@
  .ct-v2-page .ct-join>.ct-section-heading{margin-bottom:16px}
  .ct-v2-page .ct-v2-join-sections>.ct-v2-join-item{padding-top:18px;padding-bottom:20px;gap:16px}
 }
+
+
+/* Stretch Contact map to the same bottom edge as the adjacent address panel. */
+@media(min-width:801px){
+ .ct-v2-page .ct-v2-location-unified .ct-location-panel{align-items:stretch}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell{height:auto;min-height:300px;align-self:stretch}
+ .ct-v2-page .ct-v2-location-unified .ct-v2-map-shell iframe{height:auto;min-height:0;flex:1 1 auto}
+}
