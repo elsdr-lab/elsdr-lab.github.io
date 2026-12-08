@@ -272,11 +272,6 @@ async function uploadImage(file,object,key,input,onUploaded){if(!file||busy)retu
 /* Admin navigation follows the public site map. View-only entries open the live page. */
 const siteMap=[
  {title:'Home',items:[{id:'home',name:'첫 화면 / Home',path:'home'}]},
- {title:'About',items:[
-  {name:'Vision',path:'about/vision'},
-  {name:'Identity',path:'about/identity'},
-  {name:'Research Themes',path:'about/themes'},
-  {name:'Research Approach',path:'about/approach'}]},
  {title:'Research',items:[{id:'research',name:'Projects · Publications',path:'research'}]},
  {title:'People',items:[
   {id:'professor',name:'Professor / Profile',path:'people/professor'},
@@ -288,7 +283,6 @@ const siteMap=[
   {id:'alumni',name:'Alumni Directory',path:'people/alumni'},
   {id:'theses',name:'Thesis Archive',path:'people/alumni/theses'}]},
  {title:'Study',items:[
-  {name:'Learning & Training',path:'study/learning'},
   {id:'study',name:'Research Resources',path:'study/resources'}]},
  {title:'Life at ELSDR',items:[
   {id:'news',name:'News',path:'life/news'},
@@ -328,7 +322,7 @@ function makeSitemapNavigation(){
   });
   details.append(items);navigation.append(details);
  });
- navigation.append(el('p','↗ 표시: 공개 페이지 보기 (관리자 편집 미지원)','admin-sitemap-legend'));
+ 
 }
 makeSitemapNavigation();
 window.addEventListener('beforeunload',event=>{if(dirty||busy){event.preventDefault();event.returnValue=''}});
