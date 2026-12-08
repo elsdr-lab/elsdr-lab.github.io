@@ -482,3 +482,20 @@
 .lf-v2-map-layout.is-detail-open .lf-globe-point.is-muted .lf-globe-halo{fill:#c9d0cb;fill-opacity:.13;stroke:#bbc5bd;stroke-opacity:.55;filter:none}
 .lf-v2-map-layout.is-detail-open .lf-globe-point.is-muted .lf-globe-core{stroke:#edf0ed;stroke-width:1.5;filter:none;opacity:.55}
 .lf-v2-map-layout.is-detail-open .lf-globe-point.is-selected .lf-globe-core{filter:drop-shadow(0 0 7px rgba(212,224,112,.9));stroke-width:3}
+
+
+/* Events category controls: match the square News filter buttons. */
+.lf-v2-page .lf-seminar-filters{gap:6px}
+.lf-v2-page .lf-seminar-filters .lf-seminar-filter{
+ display:inline-flex;align-items:center;gap:6px;
+ padding:10px 12px;border:1px solid #cbd7ca;border-radius:2px;
+ background:transparent;color:#536D5E;
+ font:500 11px/1.3 "IBM Plex Sans","Pretendard",sans-serif;
+ box-shadow:none;
+}
+.lf-v2-page .lf-seminar-filters .lf-seminar-filter>span{font-size:10px;color:inherit;font-weight:500}
+.lf-v2-page .lf-seminar-filters .lf-seminar-filter.is-selected,
+.lf-v2-page .lf-seminar-filters .lf-seminar-filter:hover{
+ background:#536D5E;color:#fff;border-color:#536D5E;
+}
+.lf-v2-page .lf-seminar-filters .lf-seminar-filter.is-selected>span{color:#fff}
