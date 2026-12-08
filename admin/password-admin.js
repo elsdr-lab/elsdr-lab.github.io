@@ -25,6 +25,26 @@ Object.assign(labels,{titleKo:'직함 / 제목 (국문)',periodKo:'기간 (국�
 const careerCategories={education:'Education / 학력',career:'Career & Appointments / 경력·보직',society:'Societies / 학회',advisory:'Advisory & Policy / 자문·정책',professional:'Professional Activities / 전문 활동',awards:'Honors & Awards / 수상'};
 const choices={type:['project','publication','research-note','learning-material','seminar-material'],theme:['climate','ecosystem','coastal','regional'],group:['phd','ms','researcher','staff','domestic','overseas'],status:['status-unverified','open','closed']};
 const $=id=>document.getElementById(id);let token='',selected=configs[0],current=null,dirty=false,busy=false,loadId=0;
+/* Retain only the temporary server-issued session within the current browser tab.
+   Never retain the administrator password; server expiry remains authoritative. */
+const adminSessionKey='elsdr.admin.session.v1';
+const sessionMaxAge=8*60*60*1000;
+function forgetSession(){try{sessionStorage.removeItem(adminSessionKey)}catch{}}
+function keepSession(value){
+ try{sessionStorage.setItem(adminSessionKey,JSON.stringify({token:value,created:Date.now()}))}catch{}
+}
+function restoreSession(){
+ try{
+  const stored=JSON.parse(sessionStorage.getItem(adminSessionKey)||'null');
+  if(!stored||typeof stored.token!=='string'||!stored.token.startsWith('session:')||
+     !Number.isFinite(stored.created)||Date.now()-stored.created<0||
+     Date.now()-stored.created>sessionMaxAge){forgetSession();return false}
+  token=stored.token;
+  return true;
+ }catch{forgetSession();return false}
+}
+function connectedUI(){ $('connection').textContent='관리자 연결됨';$('disconnect').hidden=false;$('connect-panel').open=false }
+
 
 /* GitHub App OAuth: authorization code + PKCE. Only random state/verifier
    persist across the redirect; the access token stays in memory. */
@@ -73,7 +93,7 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefine
 function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
 function controls(){ $('save').disabled=!token||!dirty||busy||!current;$('reload').disabled=busy;$('dirty').textContent=dirty?'저장하지 않은 변경':'저장된 내용';$('editor').inert=busy;document.querySelectorAll('nav button').forEach(button=>button.disabled=busy);}
 function changed(){dirty=true;controls()}
-async function request(path,options={}){const response=token.startsWith('session:')?await fetch('https://elsdr-auth.elsdr501a.workers.dev/repo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token.slice(8)},body:JSON.stringify({path,method:options.method||'GET',body:options.body})}):await fetch(API+path,{...options,cache:'no-store',headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!response.ok){const status=response.status;throw new Error(status===401?'연결 정보가 만료되었거나 올바르지 않습니다. 다시 연결하세요.':status===403?'저장 권한이 없거나 요청 한도에 도달했습니다. Contents 쓰기 권한과 조직 승인을 확인하세요.':status===409||status===422?'다른 변경과 충돌했거나 입력값이 올바르지 않습니다. 변경 내용을 복사해 보관한 뒤 다시 불러오세요.':'GitHub 요청에 실패했습니다 ('+status+'). 잠시 후 다시 시도하세요.')}return response.json()}
+async function request(path,options={}){const response=token.startsWith('session:')?await fetch('https://elsdr-auth.elsdr501a.workers.dev/repo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token.slice(8)},body:JSON.stringify({path,method:options.method||'GET',body:options.body})}):await fetch(API+path,{...options,cache:'no-store',headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!response.ok){const status=response.status;if(status===401&&token.startsWith('session:')){forgetSession();token='';$('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;}throw new Error(status===401?'연결 정보가 만료되었거나 올바르지 않습니다. 다시 연결하세요.':status===403?'저장 권한이 없거나 요청 한도에 도달했습니다. Contents 쓰기 권한과 조직 승인을 확인하세요.':status===409||status===422?'다른 변경과 충돌했거나 입력값이 올바르지 않습니다. 변경 내용을 복사해 보관한 뒤 다시 불러오세요.':'GitHub 요청에 실패했습니다 ('+status+'). 잠시 후 다시 시도하세요.')}return response.json()}
 function decode(content){const bytes=Uint8Array.from(atob(content.replace(/\s/g,'')),c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 function encode(text){const bytes=new TextEncoder().encode(text);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)}
 function parse(source,config){const match=new RegExp('window\\.'+config.variable+'\\s*=\\s*').exec(source);if(!match)throw Error('자료 형식이 변경되어 불러올 수 없습니다.');const start=match.index+match[0].length;const json=source.slice(start).trim().replace(/;\s*$/,'');return {data:JSON.parse(json),prefix:source.slice(0,start)}}
@@ -265,7 +285,7 @@ function render(){const editor=$('editor');editor.replaceChildren();editor.class
 if(selected.id==='columns'||selected.id==='essays'){const key=selected.id;if(!Array.isArray(current.data[key]))current.data[key]=[];collection(current.data[key],key,editor);const tip=el('p',key==='columns'?'신문사 원문 링크와 실제 발행일을 입력하세요.':'에세이·연재 기고는 저자 확인 후 등록하세요. 원문이 공개된 경우 해당 매체의 직접 링크를 입력하세요.','notice');editor.append(tip);const link=el('a','공개 Books & Writings 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data[key].length+'개 항목';controls();return}if(selected.id==='people'){const {professor,career,...other}=current.data;fields(other,editor);$('count').textContent='';controls();return}if(selected.id==='research'&&window.ELSDRResearchEditor){window.ELSDRResearchEditor.render({data:current.data,editor,editable:!!token,changed,message,save:()=>$('save').click()});$('count').textContent=current.data.length+'개 항목';controls();return}if(Array.isArray(current.data)){collection(current.data,selected.id,editor);$('count').textContent=current.data.length+'개 항목'}else{fields(current.data,editor);$('count').textContent=''}controls()}
 function validate(value,path=''){if(Array.isArray(value)){const ids=value.filter(x=>x&&typeof x==='object'&&'id'in x).map(x=>x.id);if(ids.some(x=>!x)||new Set(ids).size!==ids.length)throw Error('고유 ID가 비어 있거나 중복되었습니다: '+path);value.forEach((v,i)=>validate(v,path+'/'+i))}else if(value&&typeof value==='object'){for(const [key,v]of Object.entries(value)){if(typeof v==='string'&&/^(url|sourceUrl|externalUrl|downloadUrl|fullTextUrl|libraryUrl|photo|cover)$/i.test(key)&&v){const resolved=new URL(v,location.origin+'/');if(!['http:','https:'].includes(resolved.protocol))throw Error('링크에는 http 또는 https 주소를 입력하세요: '+(labels[key]||key));if((key==='photo'||key==='cover')&&/\.svg(?:\?|$)/i.test(resolved.pathname))throw Error('사진에는 PNG, JPG, WebP를 사용하세요.')}if(typeof v==='number'&&!Number.isFinite(v))throw Error('숫자 입력을 확인하세요.');validate(v,path+'/'+key)}}}
 $('connect-form').onsubmit=event=>{event.preventDefault();$('github-login').click()};
-$('disconnect').onclick=()=>{if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 연결을 해제할까요?'))return;token='';dirty=false;cache.clear();$('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;load(selected,true)};
+$('disconnect').onclick=()=>{if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 연결을 해제할까요?'))return;forgetSession();token='';dirty=false;cache.clear();$('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;load(selected,true)};
 $('reload').onclick=()=>load(selected,true);
 $('save').onclick=async()=>{if(!token||busy||!current||!dirty)return;try{if(selected.id==='career'){sortCareer(current.data.career);current.data.career.forEach(item=>delete item.periodKo)}validate(current.data);if(selected.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.validate(current.data)}catch(e){message(e.message,true);return}if(!confirm(selected.id==='research'?'연구성과 변경을 GitHub에 저장할까요? 공개 상태의 자료만 홈페이지에 표시됩니다.':'변경 내용을 저장하고 공개 홈페이지에 반영할까요?'))return;busy=true;controls();message('GitHub에 저장하는 중입니다. 페이지를 닫지 마세요.');try{const latest=await request('/contents/'+selected.file+'?ref=main');if(latest.sha!==current.sha)throw Error('다른 관리자가 이 자료를 수정했습니다. 입력 내용을 복사해 보관한 뒤 다시 불러오세요. 기존 자료는 덮어쓰지 않았습니다.');const saved=await request('/contents/'+selected.file,{method:'PUT',body:JSON.stringify({message:'Update '+selected.label+' from ELSDR admin',content:encode(serialize()),sha:current.sha,branch:'main'})});current.sha=saved.content.sha;dirty=false;cache.set(selected.file,structuredClone(current));if(selected.id==='career')render();message('저장했습니다. 홈페이지 반영에는 몇 분이 걸릴 수 있습니다.');const link=el('a','저장된 변경 기록 보기 ↗','saved-link');link.href=saved.commit.html_url;link.target='_blank';link.rel='noopener';$('status').append(link)}catch(e){message(e.message,true)}finally{busy=false;controls()}};
 async function uploadImage(file,object,key,input,onUploaded){if(!file||busy)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>4*1024*1024){message('4MB 이하의 PNG, JPG, WebP 사진을 선택하세요.',true);return}if(!confirm('이 사진을 공개 홈페이지 저장소에 업로드할까요?'))return;busy=true;controls();const originalToken=token;try{const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));const extension={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[file.type];const path=(key==='cover'?'assets/people/books/':selected.id==='professor'?'assets/people/professor-':'assets/uploads/')+crypto.randomUUID()+'.'+extension;await request('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload website photo',content:btoa(raw),branch:'main'})});if(token!==originalToken)return;object[key]=path;photoPreviews.set(path,'data:'+file.type+';base64,'+btoa(raw));input.value='';changed();if(onUploaded)onUploaded();message('사진을 업로드했습니다. 항목에도 적용하려면 변경 내용 저장을 누르세요.')}catch(e){message(e.message,true)}finally{busy=false;controls()}}
@@ -327,8 +347,22 @@ function makeSitemapNavigation(){
 makeSitemapNavigation();
 window.addEventListener('beforeunload',event=>{if(dirty||busy){event.preventDefault();event.returnValue=''}});
 $('github-login').disabled=false;
-$('github-login').onclick=async()=>{const password=$('token').value;$('token').value='';if(!password)return;try{const response=await fetch('https://elsdr-auth.elsdr501a.workers.dev/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});const result=await response.json();if(!response.ok||!result.session)throw Error(result.error||'로그인 실패');token='session:'+result.session;$('connection').textContent='관리자 연결됨';$('disconnect').hidden=false;$('connect-panel').open=false;if(current)render();message('관리자로 연결되었습니다.');}catch(e){message(e.message,true)}};
+$('github-login').onclick=async()=>{const password=$('token').value;$('token').value='';if(!password)return;try{const response=await fetch('https://elsdr-auth.elsdr501a.workers.dev/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});const result=await response.json();if(!response.ok||!result.session)throw Error(result.error||'로그인 실패');token='session:'+result.session;keepSession(token);connectedUI();if(current)render();message('관리자로 연결되었습니다.');}catch(e){message(e.message,true)}};
 $('github-login-status').textContent='연구실 공용 관리자 암호를 입력하세요.';
 $('connect-panel').open=true;
-(async()=>{await load(configs[0]);/* No OAuth redirect in password mode. */})();
+(async()=>{
+ const hadSession=restoreSession();
+ if(hadSession){
+  try{
+   // Confirm the session with the existing protected repository gateway.
+   await request('/contents/home-records.js?ref=main');
+   connectedUI();
+   $('github-login-status').textContent='이 브라우저 탭에 관리자 세션이 유지되고 있습니다.';
+  }catch{
+   forgetSession();token='';
+   $('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;
+  }
+ }
+ await load(configs[0]);
+})();
 })();
