@@ -171,3 +171,4 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
 .page[data-page="study"] .wrap,
 .page[data-page="life"] .wrap,
 .page[data-page="contact"] .wrap{max-width:1240px}
+\n/* Keep the Research Approach headline on a single desktop line. */\n@media(min-width:769px){#about-page .ab-approach #ab-approach-h{white-space:nowrap}}\n
