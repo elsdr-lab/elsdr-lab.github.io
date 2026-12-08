@@ -104,3 +104,10 @@
  .ct-v2-page .ct-v2-prior-item{display:block}
  .ct-v2-page .ct-v2-prior-item>a{display:inline-block;margin-top:13px}
 }
+
+/* Condensed Contact / Join Us: single introduction, three sections, no duplicate hero navigation. */
+.ct-v2-page .ct-v2-join-hero{display:block;margin-bottom:40px}
+.ct-v2-page .ct-v2-join-hero .ct-join-statement{min-height:0;width:100%;padding-bottom:35px}
+.ct-v2-page .ct-v2-join-hero .ct-join-statement h3{margin-bottom:18px}
+.ct-v2-page #ct-v2-opportunities .ct-v2-criterion-grid{margin-top:22px}
+@media(max-width:690px){.ct-v2-page .ct-v2-join-hero{margin-bottom:20px}.ct-v2-page .ct-v2-join-hero .ct-join-statement{padding-bottom:24px}}
