@@ -259,3 +259,21 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
  #about-page .ab-identity-landscapes{border-radius:30px;padding:30px 16px}
 }
 @media(max-width:540px){#about-page .ab-identity-landscape-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:17px}#about-page .ab-identity-landscape-list>div:nth-child(even){border-right:0}}
+
+
+/* About section transitions and keyword chips: no nested boxes on Korean typography spans. */
+@media(min-width:769px){
+ #about-page #about-vision.ab-section{padding-bottom:38px}
+ #about-page #about-identity.ab-section{padding-top:38px}
+ #about-page #about-themes.ab-section{padding-bottom:24px!important;background:#f4f3ee}
+ #about-page #about-approach.ab-section{padding-top:24px;background:#e9ece5}
+}
+@media(max-width:768px){
+ #about-page #about-vision.ab-section{padding-bottom:25px}
+ #about-page #about-identity.ab-section{padding-top:25px}
+ #about-page #about-themes.ab-section{padding-bottom:16px!important;background:#f4f3ee}
+ #about-page #about-approach.ab-section{padding-top:24px;background:#e9ece5}
+}
+#about-page .ab-themes .ab-theme-keywords>span{display:inline-flex;align-items:center;border:1px solid rgba(83,109,94,.25);padding:6px 10px;border-radius:0;gap:0}
+#about-page .ab-themes .ab-theme-keywords>span span.ds-ko{display:inline;border:0!important;outline:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+#about-page .ab-themes .ab-theme-keywords{gap:6px}
