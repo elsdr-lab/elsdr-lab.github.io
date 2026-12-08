@@ -809,3 +809,12 @@ body:not(.ko) .pp-page .pp-prof-biography .lang-ko{display:none}
  .pp-page #people-alumni .pp-v2-alumni-primary h3{font-size:18px}
  .pp-page #people-professor-books .pp-v2-writing-title h4{font-size:16px}
 }
+
+
+/* Newspaper Columns: two-column editorial list on desktop, single-column on mobile. */
+@media(min-width:801px){
+ .pp-page #people-professor-books #pp-v2-columns .pp-v2-writings-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:0;border-bottom:0}
+ .pp-page #people-professor-books #pp-v2-columns .pp-v2-writing-row{min-width:0;border-top:1px solid #cbd7ca;padding:17px 8px 16px}
+ .pp-page #people-professor-books #pp-v2-columns .pp-v2-writing-row:nth-last-child(-n+2){border-bottom:1px solid #cbd7ca}
+}
+@media(max-width:800px){.pp-page #people-professor-books #pp-v2-columns .pp-v2-writings-list{display:block}}
