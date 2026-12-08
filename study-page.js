@@ -31,7 +31,7 @@ function formatRow(record){
  '<p class="st-v2-resource-topic">'+escape(record.topic||"주제 입력 예정")+'</p>'+
  '<p class="st-v2-resource-description">'+escape(record.summary||"간단 소개 입력 예정")+'</p>'+
  '</div><div class="st-v2-resource-actions">'+(downloadable||"")+original+
- (!downloadable&&!original?'<span class="st-v2-resource-note">공개 링크 준비 중</span>':"")+
+ ""+
  '</div></article>';
 }
 function update(){
