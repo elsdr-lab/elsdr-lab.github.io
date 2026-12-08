@@ -231,8 +231,3 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
 #about-page{background:#e9ece5}
 #about-page #about-approach.ab-section{background:#e9ece5}
 #about-page #about-approach + .ab-end{margin-top:0}
-
-
-/* Prevent an empty sage strip between Across Landscapes and Research Approach. */
-@media(min-width:769px){#about-page #about-approach.ab-section{padding-top:18px!important}}
-@media(max-width:768px){#about-page #about-approach.ab-section{padding-top:14px!important}}
