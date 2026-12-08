@@ -204,3 +204,9 @@ body,body .page,body .page :is(h1,h2,h3,p,.serif),body .home-headline,body .home
  #about-page #about-approach .ab-practice-line{margin-bottom:0}
  #about-page #about-approach .ab-practice-line>div{padding:13px 12px;gap:6px}
 }
+
+
+/* Keep the Research Approach introductory sentence on one line at desktop widths. */
+@media (min-width: 1100px) {
+ #about-page #about-approach .ab-section-intro>p{max-width:none;white-space:nowrap;font-size:clamp(11px,1.05vw,14px)}
+}
