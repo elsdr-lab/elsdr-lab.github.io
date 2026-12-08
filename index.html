@@ -56,7 +56,7 @@ body.home-view .footer{display:none}
 </style>
 <link rel="stylesheet" href="palette.css?v=4.1">
 <link rel="stylesheet" href="menu-structure.css?v=4.1">
-<link rel="stylesheet" href="contact-page.css?v=20261208-unified-apply">
+<link rel="stylesheet" href="contact-page.css?v=20261208-single-contact-list">
 <link rel="stylesheet" href="life-page.css?v=20261208-square-event-filters">
 <link rel="stylesheet" href="study-page.css?v=20261208-study-headings-inline">
 <link rel="stylesheet" href="people-page.css?v=20261125-people-density">
@@ -744,16 +744,12 @@ body.home-view .footer{display:none}
       <div class="ct-v2-contact-heading"><span>CONTACT INFORMATION</span><h3>Get in touch<span>.</span></h3>
         </div>
       <div class="ct-v2-contact-grid">
-        <article class="ct-v2-contact-card">
-          <span>01 / LAB OFFICE</span><h4>Research &amp; General Inquiries</h4>
-          <div><small>LAB EMAIL</small><a id="ct-v2-lab-email" href="mailto:chlghwns0117@korea.ac.kr">chlghwns0117@korea.ac.kr ↗</a></div>
-          <div><small>LAB TELEPHONE</small><a id="ct-v2-lab-phone" href="tel:+82232903621">02-3290-3621 ↗</a></div>
-        </article>
-        <article class="ct-v2-contact-card">
-          <span>02 / PRINCIPAL INVESTIGATOR</span><h4>Professor Jinhyung Chon <small>전진형</small></h4>
-          <div><small>PROFESSOR EMAIL</small><a id="ct-v2-professor-email" href="mailto:jchon@korea.ac.kr">jchon@korea.ac.kr ↗</a></div>
-          <div><small>PROFESSOR OFFICE</small><a id="ct-v2-professor-phone" href="tel:+82232903048">02-3290-3048 ↗</a></div>
-        </article>
+        <div class="ct-v2-contact-list" aria-label="연구실 및 교수 연락처">
+          <div class="ct-v2-contact-list-row"><span>LAB EMAIL</span><a id="ct-v2-lab-email" href="mailto:chlghwns0117@korea.ac.kr">chlghwns0117@korea.ac.kr ↗</a></div>
+          <div class="ct-v2-contact-list-row"><span>LAB TELEPHONE</span><a id="ct-v2-lab-phone" href="tel:+82232903621">02-3290-3621 ↗</a></div>
+          <div class="ct-v2-contact-list-row"><span>PROFESSOR EMAIL <small>전진형 / Jinhyung Chon</small></span><a id="ct-v2-professor-email" href="mailto:jchon@korea.ac.kr">jchon@korea.ac.kr ↗</a></div>
+          <div class="ct-v2-contact-list-row"><span>PROFESSOR OFFICE</span><a id="ct-v2-professor-phone" href="tel:+82232903048">02-3290-3048 ↗</a></div>
+        </div>
       </div>
       
     </section>
