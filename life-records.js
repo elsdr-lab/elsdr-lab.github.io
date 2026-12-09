@@ -1184,7 +1184,6 @@ window.ELSDR_LIFE_RECORDS={
       ],
       "photos": [
         "assets/life/activities/photos/portland-seattle-2025/cover.jpg",
-        "assets/life/activities/photos/portland-seattle-2025/01.jpg",
         "assets/life/activities/photos/portland-seattle-2025/02.jpg",
         "assets/life/activities/photos/portland-seattle-2025/03.jpg",
         "assets/life/activities/photos/portland-seattle-2025/04.jpg",
