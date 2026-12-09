@@ -239,7 +239,7 @@ input.disabled=!token;wrapper.append(input);parent.append(wrapper)}
 const photoPreviews=new Map();
 function photoField(object,key,parent){
  const wrapper=el('div',undefined,'field photo-file-field');
- wrapper.append(el('span',key==='cover'?'도서 표지 이미지':'사진'));
+ wrapper.append(el('span',key==='cover'?'도서 표지 이미지':selected.id==='activities'?'대표사진':'사진'));
  const layout=el('div',undefined,'photo-file-layout'),picture=el('div',undefined,'photo-file-preview');
  const img=el('img');img.alt='등록된 사진 미리보기';
  const empty=el('span','등록된 사진 없음','photo-file-empty');
