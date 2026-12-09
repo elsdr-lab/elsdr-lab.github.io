@@ -47,3 +47,22 @@ main{margin-left:260px}
 #editor .person-drag-handle:active{cursor:grabbing}
 #editor .record.is-dragging{opacity:.35}
 #editor .record.is-drop-target{outline:2px dashed #537a5a;outline-offset:-2px;background:#e8f0e7}
+
+/* Activity location editor: address and place name instead of raw lat/lon fields. */
+#editor .activity-places-editor{grid-column:1/-1;border:1px solid var(--line);background:#f6f8f3;padding:22px;margin-top:12px}
+#editor .activity-places-editor>.group-head{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-bottom:14px}
+#editor .activity-places-editor>.group-head h3{font-size:18px}
+#editor .activity-places-editor>.group-head .notice{margin:5px 0 0}
+#editor .activity-place-card{border-top:1px solid var(--line);padding:16px 0 22px}
+#editor .activity-place-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}
+#editor .activity-place-top strong{font-size:14px;font-weight:600;color:#35503d}
+#editor .activity-place-top button{padding:6px 12px}
+#editor .activity-place-inputs{display:grid;grid-template-columns:1fr 1.5fr;gap:15px}
+#editor .activity-place-inputs .field{min-width:0}
+#editor .activity-place-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:14px}
+#editor .activity-place-status{font-size:12px;color:#617b66;line-height:1.6}
+#editor .activity-place-results{display:grid;gap:5px;margin-top:12px}
+#editor .activity-place-result{background:#fff;color:#35503d;border:1px solid #c5d5c7;text-align:left;padding:10px 12px;line-height:1.5;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#editor .activity-place-result:hover{background:#e3eee3}
+#editor .activity-place-credit{display:inline-block;font-size:10px;color:#7b8d7f;margin-top:12px}
+@media(max-width:760px){#editor .activity-place-inputs{grid-template-columns:1fr}#editor .activity-places-editor{padding:15px}#editor .activity-places-editor>.group-head{align-items:flex-start;flex-direction:column}}
