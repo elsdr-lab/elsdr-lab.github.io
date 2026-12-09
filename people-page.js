@@ -103,6 +103,10 @@ function renderResearchers(){
   const people=sources.map((person,index)=>({person,index}))
    .filter(entry=>entry.person.group===key)
    .sort((a,b)=>{
+    const manualA=Number(a.person.manualOrder),manualB=Number(b.person.manualOrder);
+    if(manualA>0&&manualB>0&&manualA!==manualB)return manualA-manualB;
+    if(manualA>0&&!(manualB>0))return -1;
+    if(manualB>0&&!(manualA>0))return 1;
     const k=p=>{
      const year=Number(p.entryYear);
      const term=String(p.entrySemester||"").trim();
@@ -233,7 +237,13 @@ function renderAlumni(){
  const q=clean($("#pp-v2-alumni-search").value);
  const entries=(data.alumni||[]).filter(person=>
   [person.nameEn,person.nameKo,person.degree,person.graduationYear,person.affiliation,person.field].some(value=>clean(value).includes(q))
- ).sort((a,b)=>Number(b.graduationYear)-Number(a.graduationYear));
+ ).sort((a,b)=>{
+  const manualA=Number(a.manualOrder),manualB=Number(b.manualOrder);
+  if(manualA>0&&manualB>0&&manualA!==manualB)return manualA-manualB;
+  if(manualA>0&&!(manualB>0))return -1;
+  if(manualB>0&&!(manualA>0))return 1;
+  return Number(b.graduationYear)-Number(a.graduationYear);
+ });
  $("#pp-v2-alumni-count").textContent="표시 "+entries.length+"명";
  $("#pp-v2-alumni-list").innerHTML=entries.length?entries.map(person=>{
     const thesis=matchingThesis(person);
