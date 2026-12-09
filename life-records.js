@@ -1239,9 +1239,7 @@ window.ELSDR_LIFE_RECORDS={
       ],
       "photos": [
         "assets/life/activities/photos/yangyang-workshop-2024/cover.jpg",
-        "assets/life/activities/photos/yangyang-workshop-2024/01.jpg",
         "assets/life/activities/photos/yangyang-workshop-2024/02.jpg",
-        "assets/life/activities/photos/yangyang-workshop-2024/03.jpg",
         "assets/life/activities/photos/yangyang-workshop-2024/04.jpg",
         "assets/life/activities/photos/yangyang-workshop-2024/05.jpg"
       ],
