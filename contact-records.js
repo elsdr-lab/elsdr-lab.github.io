@@ -41,7 +41,7 @@ window.ELSDR_CONTACT_DATA={
       "title": "2026 ELSDR 대학원생 및 연구 인턴 모집",
       "published": "2026-09-18",
       "status": "status-unverified",
-      "url": "https://edesign.korea.ac.kr/60/?bmode=view&idx=174396547"
+      "url": ""
     }
   ]
 };
