@@ -1333,8 +1333,6 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/siheung-valley-2023/cover.jpg",
-        "assets/life/activities/photos/siheung-valley-2023/01.jpg",
         "assets/life/activities/photos/siheung-valley-2023/02.jpg",
         "assets/life/activities/photos/siheung-valley-2023/03.jpg",
         "assets/life/activities/photos/siheung-valley-2023/04.jpg",
