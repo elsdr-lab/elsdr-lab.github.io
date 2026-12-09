@@ -324,7 +324,7 @@ function activityPhotosField(photos,parent){
    photos.splice(index,1);
    changed();render();
   };
-  tile.append(remove);strip.append(tile);
+  frame.append(remove);strip.append(tile);
  });
  section.append(strip);
  const footer=el('div',undefined,'activity-photo-add');
