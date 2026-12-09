@@ -1445,7 +1445,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/yellow-sea-symposium-2025/cover.jpg",
       "photos": [
         "assets/life/activities/photos/yellow-sea-symposium-2025/cover.jpg",
-        "assets/life/activities/photos/yellow-sea-symposium-2025/01.jpg",
         "assets/life/activities/photos/yellow-sea-symposium-2025/02.jpg",
         "assets/life/activities/photos/yellow-sea-symposium-2025/03.jpg",
         "assets/life/activities/photos/yellow-sea-symposium-2025/04.jpg",
@@ -1472,7 +1471,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/water-resilience-workshop-2025/cover.jpg",
       "photos": [
         "assets/life/activities/photos/water-resilience-workshop-2025/cover.jpg",
-        "assets/life/activities/photos/water-resilience-workshop-2025/01.jpg",
         "assets/life/activities/photos/water-resilience-workshop-2025/02.jpg",
         "assets/life/activities/photos/water-resilience-workshop-2025/03.jpg",
         "assets/life/activities/photos/water-resilience-workshop-2025/04.jpg"
@@ -1492,8 +1490,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/singapore-2025/cover.jpg",
       "photos": [
         "assets/life/activities/photos/singapore-2025/cover.jpg",
-        "assets/life/activities/photos/singapore-2025/01.jpg",
-        "assets/life/activities/photos/singapore-2025/02.jpg",
         "assets/life/activities/photos/singapore-2025/03.jpg",
         "assets/life/activities/photos/singapore-2025/04.jpg",
         "assets/life/activities/photos/singapore-2025/05.jpg",
@@ -1529,8 +1525,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/landscape-artists-exhibition-2025/cover.jpg",
       "photos": [
         "assets/life/activities/photos/landscape-artists-exhibition-2025/cover.jpg",
-        "assets/life/activities/photos/landscape-artists-exhibition-2025/01.jpg",
-        "assets/life/activities/photos/landscape-artists-exhibition-2025/02.jpg",
         "assets/life/activities/photos/landscape-artists-exhibition-2025/03.jpg",
         "assets/life/activities/photos/landscape-artists-exhibition-2025/04.jpg",
         "assets/life/activities/photos/landscape-artists-exhibition-2025/05.jpg",
@@ -1555,8 +1549,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/ku-landscape-alumni-2024/cover.jpg",
       "photos": [
         "assets/life/activities/photos/ku-landscape-alumni-2024/cover.jpg",
-        "assets/life/activities/photos/ku-landscape-alumni-2024/01.jpg",
-        "assets/life/activities/photos/ku-landscape-alumni-2024/02.jpg",
         "assets/life/activities/photos/ku-landscape-alumni-2024/03.jpg",
         "assets/life/activities/photos/ku-landscape-alumni-2024/04.jpg",
         "assets/life/activities/photos/ku-landscape-alumni-2024/05.jpg",
@@ -1578,8 +1570,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/lee-kyungjun-exhibition/cover.jpg",
       "photos": [
         "assets/life/activities/photos/lee-kyungjun-exhibition/cover.jpg",
-        "assets/life/activities/photos/lee-kyungjun-exhibition/01.jpg",
-        "assets/life/activities/photos/lee-kyungjun-exhibition/02.jpg",
         "assets/life/activities/photos/lee-kyungjun-exhibition/03.jpg",
         "assets/life/activities/photos/lee-kyungjun-exhibition/04.jpg",
         "assets/life/activities/photos/lee-kyungjun-exhibition/05.jpg",
@@ -1600,9 +1590,7 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/discover-neom/cover.jpg",
       "photos": [
         "assets/life/activities/photos/discover-neom/cover.jpg",
-        "assets/life/activities/photos/discover-neom/01.jpg",
         "assets/life/activities/photos/discover-neom/02.jpg",
-        "assets/life/activities/photos/discover-neom/03.jpg",
         "assets/life/activities/photos/discover-neom/04.jpg",
         "assets/life/activities/photos/discover-neom/05.jpg"
       ],
@@ -1621,10 +1609,8 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/seoulforest-2023/cover.jpg",
       "photos": [
         "assets/life/activities/photos/seoulforest-2023/cover.jpg",
-        "assets/life/activities/photos/seoulforest-2023/01.jpg",
         "assets/life/activities/photos/seoulforest-2023/02.jpg",
         "assets/life/activities/photos/seoulforest-2023/03.jpg",
-        "assets/life/activities/photos/seoulforest-2023/04.jpg",
         "assets/life/activities/photos/seoulforest-2023/05.jpg"
       ],
       "sourceUrl": "https://edesign.korea.ac.kr/99",
@@ -1649,10 +1635,8 @@ window.ELSDR_LIFE_RECORDS={
       "title": "2022 해역이용영향평가 기술개발 2차년도 중과제 워크숍",
       "category": "workshop",
       "summary": "",
-      "photo": "assets/life/activities/photos/marine-assessment-workshop-2022/cover.jpg",
+      "photo": "assets/life/activities/photos/marine-assessment-workshop-2022/02.jpg",
       "photos": [
-        "assets/life/activities/photos/marine-assessment-workshop-2022/cover.jpg",
-        "assets/life/activities/photos/marine-assessment-workshop-2022/01.jpg",
         "assets/life/activities/photos/marine-assessment-workshop-2022/02.jpg",
         "assets/life/activities/photos/marine-assessment-workshop-2022/03.jpg",
         "assets/life/activities/photos/marine-assessment-workshop-2022/04.jpg",
@@ -1675,7 +1659,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/green-infrastructure-workshop-2022/cover.jpg",
       "photos": [
         "assets/life/activities/photos/green-infrastructure-workshop-2022/cover.jpg",
-        "assets/life/activities/photos/green-infrastructure-workshop-2022/01.jpg",
         "assets/life/activities/photos/green-infrastructure-workshop-2022/02.jpg",
         "assets/life/activities/photos/green-infrastructure-workshop-2022/03.jpg",
         "assets/life/activities/photos/green-infrastructure-workshop-2022/04.jpg",
