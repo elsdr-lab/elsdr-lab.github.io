@@ -83,3 +83,27 @@ main{margin-left:260px}
 #editor .activity-photo-add-label input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #editor .activity-photo-add-label input[type=file]:disabled{cursor:not-allowed}
 @media(max-width:650px){#editor .activity-photo-tile{flex-basis:132px;width:132px;height:98px}}
+
+/* Unified Activities media editor: featured photo + extras, both with drop targets. */
+#editor .activity-media-editor{grid-column:1/-1;min-width:0;border:1px solid #cbd8ca;background:#f7f9f5;padding:24px;margin-bottom:9px}
+#editor .activity-media-header{border-bottom:1px solid #cbd8ca;padding-bottom:13px;margin-bottom:18px}
+#editor .activity-media-header h3{font-size:19px;font-weight:600;color:#2e503a}
+#editor .activity-media-header .notice{margin:4px 0 0;font-size:11px}
+#editor .activity-media-editor h4{font-size:14px;font-weight:600;color:#35523e;margin:0 0 12px}
+#editor .activity-media-featured{padding-bottom:22px;border-bottom:1px solid #d1ddd1}
+#editor .activity-media-featured-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:stretch}
+#editor .activity-media-cover{width:128px;height:128px;background:#e3eae3;display:grid;place-items:center;overflow:hidden}
+#editor .activity-media-cover img{height:100%;width:100%;object-fit:cover}
+#editor .activity-media-cover-empty{padding:10px;text-align:center;font-size:11px;color:#7c9281}
+#editor .activity-media-dropzone{position:relative;min-width:0;min-height:88px;border:1px dashed #9ab39f;background:#f2f7f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;cursor:pointer;padding:15px;transition:border-color .18s,background .18s}
+#editor .activity-media-dropzone strong{font-size:13px;color:#3d6048;font-weight:600}
+#editor .activity-media-dropzone small{font-size:11px;color:#829784}
+#editor .activity-media-dropzone:hover,#editor .activity-media-dropzone.is-drag-over{background:#e0ede2;border-color:#315b40}
+#editor .activity-media-dropzone:focus-within{outline:2px solid #779b81;outline-offset:3px}
+#editor .activity-media-dropzone:has(input:disabled){opacity:.55;cursor:not-allowed}
+#editor .activity-media-dropzone input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#editor .activity-media-dropzone input[type=file]:disabled{cursor:not-allowed}
+#editor .activity-media-extras{padding-top:19px}
+#editor .activity-media-extras .activity-photo-strip{margin-bottom:5px}
+#editor .activity-media-extras .activity-media-dropzone{min-height:77px}
+@media(max-width:680px){#editor .activity-media-editor{padding:16px}#editor .activity-media-featured-row{grid-template-columns:95px minmax(0,1fr);gap:10px}#editor .activity-media-cover{height:100px;width:95px}}
