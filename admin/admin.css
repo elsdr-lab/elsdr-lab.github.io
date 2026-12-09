@@ -40,3 +40,10 @@ main{margin-left:260px}
  main{margin-left:0}
 }
 @media(max-width:580px){#navigation{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Drag-and-drop ordering for People editors only. */
+#editor .group>.record:has(.person-drag-handle){transition:border-color .15s ease,background-color .15s ease}
+#editor .person-drag-handle{display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:28px;margin-right:10px;cursor:grab;color:#54745e;border:1px solid #c4d3c4;background:#edf3eb;vertical-align:middle;font-size:23px;line-height:1;user-select:none}
+#editor .person-drag-handle:active{cursor:grabbing}
+#editor .record.is-dragging{opacity:.35}
+#editor .record.is-drop-target{outline:2px dashed #537a5a;outline-offset:-2px;background:#e8f0e7}
