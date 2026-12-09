@@ -127,7 +127,7 @@ function renderResearchers(){
   if(!people.length)return "";
   sectionIndex++;
   return '<section class="pp-v2-group pp-researcher-group">'+
-   '<div class="pp-group-heading"><div><span>RESEARCH COMMUNITY / '+String(sectionIndex).padStart(2,"0")+'</span><h3>'+E(title)+'</h3></div>'+
+   '<div class="pp-group-heading"><div><h3>'+E(title)+'</h3></div>'+
    '<small>'+E(description)+'</small></div>'+
    '<div class="pp-people-grid">'+cardsFor(people)+'</div></section>';
  }).filter(Boolean).join("");
