@@ -393,7 +393,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "researcher-3",
       "nameEn": "Lee, Jeoung Eun",
-      "nameKo": "",
+      "nameKo": "이정은",
       "academicStatus": "M.S. Student",
       "group": "ms",
       "interests": "사회·생태시스템 내 상호작용의 이해와 모델링을 통한 지속가능성 및 회복탄력성 향상",
@@ -407,7 +407,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "researcher-4",
       "nameEn": "Jo, Hwiri",
-      "nameKo": "",
+      "nameKo": "조휘리",
       "academicStatus": "M.S. Student",
       "group": "ms",
       "interests": "기후변화에 따른 도시 폭염 문제, 자연기반해법과 그린인프라",
@@ -449,7 +449,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "researcher-7",
       "nameEn": "Lee, Seo Hee",
-      "nameKo": "",
+      "nameKo": "이서희",
       "academicStatus": "M.S. Student",
       "group": "ms",
       "interests": "기후변화에 대응하는 회복탄력적 경관과 인간–환경 관계",
@@ -575,7 +575,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "researcher-intern-kim-hun-po",
       "nameEn": "Kim, Hun PO",
-      "nameKo": "",
+      "nameKo": "김훈표",
       "academicStatus": "Research Intern",
       "group": "intern",
       "interests": "생태적 건전성과 지속가능한 인간 이용 사이의 균형을 위한 통합 경관계획·관리 전략",
@@ -589,7 +589,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "researcher-intern-kim-cheon-ju",
       "nameEn": "Kim, Cheon Ju",
-      "nameKo": "",
+      "nameKo": "김천주",
       "academicStatus": "Research Intern",
       "group": "intern",
       "interests": "생태계서비스와 도시 회복탄력성, 생태복원 접근법의 효과성과 지속가능성",
