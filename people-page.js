@@ -140,21 +140,21 @@ function careerDateKey(item){
 }
 function sortCareer(items){return items.sort((a,b)=>careerDateKey(b)-careerDateKey(a));}
 
-function careerCollection(category,label){
+function careerCollection(category,label,labelKo){
  const entries=sortCareer((data.career||[]).filter(entry=>entry.category===category));
  if(!entries.length)return "";
- return '<section class="pp-v2-collection"><div class="pp-v2-category-head"><h3>'+E(label)+'</h3></div>'+
+ return '<section class="pp-v2-collection"><div class="pp-v2-category-head"><h3><span class="lang-en">'+E(label)+'</span><span class="lang-ko">'+E(labelKo||label)+'</span></h3></div>' +
    '<div class="pp-v2-timeline">'+entries.map(item=>
      '<div class="pp-v2-career-row"><time>'+E(item.period||item.year||"")+'</time><div>'+
      '<strong class="lang-en">'+E(item.title)+'</strong><strong class="lang-ko">'+E(item.titleKo||item.title)+'</strong>'+
      '<p class="lang-en">'+E(item.organization||"")+'</p><p class="lang-ko">'+E(item.organizationKo||item.organization||"")+'</p></div></div>').join("")+'</div></section>';
 }
 function renderCareer(){
- const groups=[["education","Education","EDUCATION"],["career","Major Career & Appointments","CAREER & APPOINTMENTS"],["society","Academic Societies & Professional Associations","SOCIETIES"],["advisory","Public Committees & Policy Advisory","ADVISORY & POLICY"],["professional","Professional Activities","PROFESSIONAL ACTIVITIES"],["awards","Honors & Academic Achievements","HONORS & AWARDS"]];
+ const groups=[["education","Education","학력"],["career","Major Career & Appointments","주요 경력 및 재직"],["society","Academic Societies & Professional Associations","학회 및 전문단체 활동"],["advisory","Public Committees & Policy Advisory","공공위원회 및 정책 자문"],["professional","Professional Activities","전문 활동"],["awards","Honors & Academic Achievements","수상 및 학술 성과"]];
  let index=0;
- $("#pp-v2-career-collections").innerHTML=groups.map(([category,label,caption])=>{
+ $("#pp-v2-career-collections").innerHTML=groups.map(([category,label,labelKo])=>{
   if(!(data.career||[]).some(item=>item.category===category))return "";
-  return careerCollection(category,label);
+  return careerCollection(category,label,labelKo);
  }).join("")||empty("등록 자료 없음");
 }
 const writingState={columns:{page:1,size:10},essays:{page:1,size:10}};
