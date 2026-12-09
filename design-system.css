@@ -439,3 +439,57 @@ body.site-search-active{overflow:hidden}
  .page .about-navigation>a .ab-nav-arrow,.page .pp-jump>a span:last-child,.page .st-nav>a b,.page .lf-tabs>a b{font-size:14px}
  .page .pp-v2-depth-nav{margin-bottom:32px}
 }
+
+
+/* 2026-12-09: compact editorial headings inspired by Books & Writings.
+   Preserve About content, page links, and existing responsive structure. */
+.page.pp-page .pp-main{padding-top:30px!important}
+.page.pp-page .pp-intro{margin-bottom:26px!important}
+.page.pp-page .pp-kicker{margin-bottom:15px!important;font-size:10px;letter-spacing:1.7px}
+.page.pp-page .pp-intro h1{font-size:clamp(44px,5vw,65px)!important;letter-spacing:-2.6px;line-height:1.02;margin:0!important}
+.page.pp-page .pp-jump{margin-bottom:28px!important}
+
+#about-page .ab-sections-nav{margin-top:0!important;margin-bottom:0!important}
+#about-page .ab-sections-nav>a{min-height:64px!important;padding:16px 20px!important}
+#about-page .ab-section{padding-top:52px!important;padding-bottom:64px!important}
+#about-page .ab-section-top{
+  display:flex!important;flex-direction:column;align-items:stretch;
+  gap:10px!important;margin-bottom:34px!important;
+}
+#about-page .ab-number{
+  display:flex;align-items:baseline;gap:5px;
+  font-size:10px!important;line-height:1.4;font-weight:700;
+  letter-spacing:1.6px!important;color:#789087;
+}
+#about-page .ab-number span{
+  display:inline!important;margin:0!important;font-size:10px!important;
+  font-weight:700;letter-spacing:1.6px!important;color:#789087;
+}
+#about-page .ab-section-intro{display:flex;flex-direction:column;align-items:flex-start}
+#about-page .ab-section-intro h2{
+  order:0;font-size:clamp(32px,3.5vw,45px)!important;
+  letter-spacing:-1.6px!important;line-height:1.15!important;
+  font-weight:500!important;margin:0!important;max-width:100%;
+}
+#about-page .ab-section-intro .ab-section-label{
+  order:1;font-size:10px!important;letter-spacing:1.5px;
+  margin:12px 0 0!important;color:#789087;
+}
+#about-page .ab-section-intro>p{
+  order:2;margin:17px 0 0!important;max-width:760px;
+  font-size:14px;line-height:1.8;
+}
+#about-page .ab-content-heading{margin-bottom:24px}
+#about-page .ab-content-heading>span{font-size:10px;letter-spacing:1.6px}
+#about-page .ab-content-heading h3{font-size:clamp(27px,3vw,38px);letter-spacing:-1.3px;line-height:1.17}
+#about-page .ab-vision-statement{padding-top:22px}
+#about-page .ab-theme-grid{margin-top:18px}
+#about-page .ab-process{margin-top:22px}
+@media(max-width:768px){
+  .page.pp-page .pp-main{padding-top:20px!important}
+  .page.pp-page .pp-intro h1{font-size:clamp(40px,8vw,54px)!important}
+  #about-page .ab-section{padding-top:38px!important;padding-bottom:48px!important}
+  #about-page .ab-section-top{gap:9px!important;margin-bottom:24px!important}
+  #about-page .ab-section-intro h2{font-size:clamp(29px,6vw,39px)!important}
+  #about-page .ab-sections-nav>a{min-height:56px!important;padding:12px 14px!important}
+}
