@@ -134,3 +134,14 @@ main{margin-left:260px}
 #editor .activity-media-unified .activity-photo-remove{top:6px;right:6px;z-index:4}
 #editor .activity-photo-featured-help{margin:4px 0 18px;font-size:11px;color:#53735c;line-height:1.6}
 @media(max-width:650px){#editor .activity-media-unified .activity-photo-selectable{width:156px;flex-basis:156px;min-height:151px}#editor .activity-photo-frame{height:103px}}
+
+/* Fix: anchor photo deletion control to the image frame, never above the gallery. */
+#editor .activity-media-unified .activity-photo-selectable{position:relative;overflow:hidden;align-self:flex-start}
+#editor .activity-media-unified .activity-photo-frame{position:relative;flex:0 0 auto;overflow:hidden}
+#editor .activity-media-unified .activity-photo-frame .activity-photo-remove{
+ position:absolute;top:6px;right:6px;bottom:auto;left:auto;
+ width:27px;height:27px;min-width:27px;min-height:27px;margin:0;
+ display:flex;align-items:center;justify-content:center;z-index:5;
+ padding:0;transform:none;float:none;
+}
+#editor .activity-media-unified .activity-photo-strip{align-items:flex-start;overflow-y:hidden}
