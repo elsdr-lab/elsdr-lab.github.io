@@ -493,3 +493,78 @@ body.site-search-active{overflow:hidden}
   #about-page .ab-section-intro h2{font-size:clamp(29px,6vw,39px)!important}
   #about-page .ab-sections-nav>a{min-height:56px!important;padding:12px 14px!important}
 }
+
+
+/* 2026-12-09 / final detail pass: consistent editorial section headings */
+.page.pp-page .pp-v2-depth-nav{gap:10px!important;padding:12px 0 24px!important}
+.page.pp-page .pp-v2-depth-nav a{
+  font-size:14px!important;line-height:1.45;min-height:44px;
+  padding:12px 19px!important;display:inline-flex;align-items:center;
+}
+.page.ct-v2-page .ct-v2-contact-list-row>a,
+.page.ct-v2-page .ct-v2-contact-grid a{
+  font-size:17px!important;font-weight:600;line-height:1.6;
+}
+.page.ct-v2-page .ct-v2-contact-list-row>span,
+.page.ct-v2-page .ct-v2-contact-grid small{
+  font-size:12px!important;
+}
+
+/* Study: remove excessive space under the primary menu and the resource divider. */
+.page.st-v2-page #v2-study-learning{
+  padding-top:38px!important;
+}
+.page.st-v2-page #v2-study-resources{
+  border-top:0!important;
+  padding-top:48px!important;
+}
+.page.st-v2-page #v2-study-resources .st-v2-resource-top{
+  border-top:0!important;padding-top:10px!important;
+}
+.page.st-v2-page .st-v2-section .st-lead{margin-bottom:28px!important}
+.page.st-v2-page .st-nav{margin-bottom:0!important}
+.page.st-v2-page .st-v2-section .st-lead>div>span{
+  font-size:10px!important;font-weight:700;letter-spacing:1.65px;
+  color:#789087;margin-bottom:12px!important;
+}
+.page.st-v2-page .st-v2-section .st-lead h2{
+  font-size:clamp(32px,3.5vw,45px)!important;
+  letter-spacing:-1.6px;line-height:1.16;
+}
+
+/* Life location map heading: match other section title scales and rhythm. */
+.page.lf-v2-page .lf-v2-places{padding-top:12px!important}
+.page.lf-v2-page .lf-v2-places .lf-v2-section-head{margin-bottom:25px!important}
+.page.lf-v2-page .lf-v2-places .lf-v2-section-head>div>span{
+  display:block;font-size:10px!important;letter-spacing:1.65px;
+  font-weight:700;color:#789087;
+}
+.page.lf-v2-page .lf-v2-places .lf-v2-section-head h3{
+  font-size:clamp(32px,3.5vw,45px)!important;
+  font-weight:500;letter-spacing:-1.6px;line-height:1.16;
+  color:#252d2a;margin-top:12px!important;
+}
+
+/* Contact: convert formerly side-by-side headings to identical two-line labels/titles. */
+.page.ct-v2-page .ct-section-heading{
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;
+  gap:0!important;margin-bottom:30px!important;
+}
+.page.ct-v2-page .ct-section-heading>span{
+  display:block!important;font-size:10px!important;
+  font-weight:700;letter-spacing:1.65px!important;
+  color:#789087;margin:0 0 12px!important;
+}
+.page.ct-v2-page .ct-section-heading h2{
+  font-size:clamp(32px,3.5vw,45px)!important;
+  font-weight:500;letter-spacing:-1.6px!important;
+  line-height:1.16!important;margin:0!important;
+}
+@media(max-width:768px){
+ .page.pp-page .pp-v2-depth-nav a{font-size:12px!important;padding:10px 13px!important;min-height:40px}
+ .page.ct-v2-page .ct-v2-contact-list-row>a{font-size:15px!important}
+ .page.st-v2-page #v2-study-learning{padding-top:26px!important}
+ .page.st-v2-page #v2-study-resources{padding-top:35px!important}
+ .page.ct-v2-page .ct-section-heading{margin-bottom:24px!important}
+}
