@@ -889,3 +889,13 @@ body:not(.ko) .pp-page #people-professor-career .lang-en{display:block}
  background:#345440;color:#fff;border-color:#345440;
 }
 @media(max-width:900px){.pp-page #people-professor-career .pp-v2-collection .pp-v2-career-pagination{margin-bottom:12px}}
+
+
+/* Keep Career pagination centered and show missing-year records explicitly. */
+.pp-page #people-professor-career .pp-v2-collection .pp-v2-career-pagination{
+ justify-content:center;
+ width:100%;
+}
+.pp-page #people-professor-career .pp-v2-year-missing{
+ font-size:11px;font-weight:400;color:#88988b;line-height:1.5;
+}
