@@ -124,7 +124,7 @@ window.ELSDR_PEOPLE_RECORDS={
     {
       "id": "career-chair",
       "category": "career",
-      "period": "",
+      "period": "2004–2006",
       "title": "Chair (Former), Interdisciplinary Program in Ecological Landscape Architecture",
       "organization": "Korea University",
       "titleKo": "생태조경학 협동과정 주임교수 역임",
