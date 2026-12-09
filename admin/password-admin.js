@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const REPO='elsdr-lab/elsdr-lab.github.io',API='https://api.github.com/repos/'+REPO;
 const configs=[
- {id:'home',label:'첫 화면',file:'home-records.js',variable:'ELSDR_HOME_DATA',description:'메인 문구와 연구실 소개를 수정합니다.'},
+ {id:'home',label:'첫 화면',file:'home-records.js',variable:'ELSDR_HOME_DATA',description:'메인 문구, 연구실 소개, 사이트 팝업을 수정합니다.'},
  {id:'professor',label:'교수님 프로필',file:'people-records.js',variable:'ELSDR_PEOPLE_RECORDS',description:'교수님 프로필 카드, 사진, 한·영 소개글을 수정합니다.'},
  {id:'career',label:'교수님 경력·활동',file:'people-records.js',variable:'ELSDR_PEOPLE_RECORDS',description:'학력, 주요 경력, 대외활동 및 수상 이력을 관리합니다.'},
  {id:'books',label:'교수님 도서',file:'people-records.js',variable:'ELSDR_PEOPLE_RECORDS',description:'Books & Writings의 도서를 추가·수정·삭제하고 표지 이미지를 업로드합니다.'},
@@ -237,7 +237,7 @@ function collection(array,key,parent){if(key==='career')sortCareer(array);const 
   actions.append(transfer);
  }
  const remove=el('button','항목 삭제','danger');remove.disabled=!token;remove.onclick=()=>{if(confirm('이 항목을 삭제할까요? 저장 전까지 홈페이지에는 반영되지 않습니다.')){array.splice(index,1);changed();render()}};actions.append(remove);area.append(actions);card.append(area);section.append(card)});enablePersonOrdering(section,array,key);parent.append(section)}
-function field(object,key,parent){if(key==='id'||key==='manualOrder'||(selected.id==='career'&&key==='periodKo'))return;if(key==='photo'||key==='cover'){photoField(object,key,parent);return}const value=object[key],name=selected.id==='news'&&key==='sourceUrl'?'기존 사이트 아카이브 주소 (관리용)':selected.id==='news'&&key==='externalUrl'?'Read story · 원문 출처 주소 (공개용)':selected.id==='professor'&&key==='title'?'직함 (영문)':selected.id==='professor'&&key==='affiliation'?'소속 (영문)':labels[key]||String(key),wrapper=el('label',undefined,'field');wrapper.append(el('span',name));let input;if(typeof value==='boolean'){input=el('input');input.type='checkbox';input.checked=value;input.onchange=()=>{object[key]=input.checked;changed()}}else if(selected.id==='career'&&key==='category'){input=el('select');for(const [v,label] of Object.entries(careerCategories)){const option=el('option',label);option.value=v;input.append(option)}input.value=value;input.onchange=()=>{object[key]=input.value;changed()} }else if(selected.id==='activities'&&key==='category'){
+function field(object,key,parent){if(selected.id==='news'&&key==='sourceUrl')return;if(key==='id'||key==='manualOrder'||(selected.id==='career'&&key==='periodKo'))return;if(key==='photo'||key==='cover'){photoField(object,key,parent);return}const value=object[key],name=selected.id==='news'&&key==='externalUrl'?'Read story · 원문 출처 주소 (공개용)':selected.id==='professor'&&key==='title'?'직함 (영문)':selected.id==='professor'&&key==='affiliation'?'소속 (영문)':labels[key]||String(key),wrapper=el('label',undefined,'field');wrapper.append(el('span',name));let input;if(typeof value==='boolean'){input=el('input');input.type='checkbox';input.checked=value;input.onchange=()=>{object[key]=input.checked;changed()}}else if(selected.id==='career'&&key==='category'){input=el('select');for(const [v,label] of Object.entries(careerCategories)){const option=el('option',label);option.value=v;input.append(option)}input.value=value;input.onchange=()=>{object[key]=input.value;changed()} }else if(selected.id==='activities'&&key==='category'){
  input=el('select');
  for(const [v,label] of [['fieldwork','Fieldwork / 답사'],['workshop','Workshop / 워크숍'],['exchange','Academic Exchange / 학술·문화 교류'],['lab','Lab Life / 연구실 활동']]){
   const opt=el('option',label);opt.value=v;input.append(opt);
@@ -577,6 +577,58 @@ function activityPlacesField(places,parent){
 }
 function fields(object,parent){const grid=el('div',undefined,'fields');const isActivity=selected.id==='activities'&&Object.prototype.hasOwnProperty.call(object,'photo')&&Array.isArray(object.photos);if(isActivity)activityMediaEditor(object,grid);for(const key of Object.keys(object)){if(isActivity&&['photo','photos','sourceUrl','eventId','photoSourceUrl'].includes(key))continue;const value=object[key];if(Array.isArray(value)){if(selected.id==='activities'&&key==='photos'){activityPhotosField(value,grid);continue;}if(selected.id==='activities'&&key==='places'){activityPlacesField(value,grid);continue;}const nested=el('div',undefined,'nested');collection(value,key,nested);grid.append(nested)}else if(value&&typeof value==='object'){const nested=el('section',undefined,'nested');nested.append(el('h3',labels[key]||key));fields(value,nested);grid.append(nested)}else field(object,key,grid)}parent.append(grid)}
 
+
+function renderHomeEditor(editor){
+ const home=current.data;
+ const copy=el('section',undefined,'group home-admin-copy');
+ const copyTitle=el('div',undefined,'group-head');copyTitle.append(el('h2','메인 문구 및 소개'));copy.append(copyTitle);
+ const copyFields=el('div',undefined,'fields');
+ for(const key of Object.keys(home))if(key!=='popup')field(home,key,copyFields);
+ copy.append(copyFields);editor.append(copy);
+ if(!home.popup||typeof home.popup!=='object'){
+  home.popup={enabled:false,titleKo:'',titleEn:'',bodyKo:'',bodyEn:'',photo:'',buttonKo:'자세히 보기',buttonEn:'Learn more',buttonUrl:''};
+ }
+ const popup=home.popup;
+ const section=el('section',undefined,'group home-admin-popup');
+ const head=el('div',undefined,'group-head');head.append(el('h2','사이트 팝업 관리'));
+ section.append(head);
+ section.append(el('p','사이트 방문 시 표시할 안내 팝업입니다. 팝업 노출을 켜고 내용을 입력한 뒤 상단의 변경 내용 저장을 눌러주세요.','notice'));
+ const enableLabel=el('label',undefined,'admin-popup-toggle');
+ const enabled=el('input');enabled.type='checkbox';enabled.checked=!!popup.enabled;enabled.disabled=!token;
+ enabled.onchange=()=>{popup.enabled=enabled.checked;changed()};
+ enableLabel.append(enabled,el('span','팝업 노출하기'));
+ section.append(enableLabel);
+ const grid=el('div',undefined,'fields');
+ function addInput(key,title,multiline=false){
+  const wrapper=el('label',undefined,'field'+(multiline?' wide':''));
+  wrapper.append(el('span',title));
+  const input=el(multiline?'textarea':'input');
+  if(multiline)input.rows=5;
+  else input.type='text';
+  input.value=popup[key]||'';
+  input.disabled=!token;
+  input.oninput=()=>{popup[key]=input.value;changed()};
+  wrapper.append(input);grid.append(wrapper);
+ }
+ addInput('titleKo','팝업 제목 · 한국어');
+ addInput('titleEn','팝업 제목 · English');
+ addInput('bodyKo','팝업 내용 · 한국어',true);
+ addInput('bodyEn','팝업 내용 · English',true);
+ const imageArea=el('div',undefined,'admin-popup-image');
+ photoField(popup,'photo',imageArea);
+ const clear=el('button','이미지 제거','secondary');clear.type='button';clear.disabled=!token;
+ clear.onclick=()=>{popup.photo='';changed();render()};
+ imageArea.append(clear);
+ grid.append(imageArea);
+ addInput('buttonUrl','버튼 연결 주소 (선택)');
+ addInput('buttonKo','버튼 글자 · 한국어');
+ addInput('buttonEn','버튼 글자 · English');
+ section.append(grid);
+ section.append(el('p','연결 주소를 입력하지 않으면 버튼은 표시되지 않습니다. 팝업을 닫거나 ‘오늘 하루 보지 않기’를 선택할 수 있습니다.','notice'));
+ editor.append(section);
+ $('count').textContent='';controls();
+}
+
 function renderProfessorEditor(editor){
  const p=current.data.professor;
  if(!p){editor.append(el('p','교수 정보가 없습니다.','empty'));return}
@@ -595,7 +647,7 @@ function renderProfessorEditor(editor){
  const link=el('a','공개 Professor 페이지 보기 ↗','text-link');link.href='../#/people/professor';link.target='_blank';link.rel='noopener';editor.append(link);
 }
 
-function renderContent(){const editor=$('editor');editor.replaceChildren();editor.classList.toggle('research-cms',selected.id==='research');if(selected.id==='professor'){renderProfessorEditor(editor);$('count').textContent='';controls();return}if(selected.id==='career'){collection(current.data.career,'career',editor);$('count').textContent=current.data.career.length+'개 항목';controls();return}if(selected.id==='books'){if(!Array.isArray(current.data.books))current.data.books=[];collection(current.data.books,'books',editor);const link=el('a','공개 Books 페이지 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data.books.length+'권';controls();return}if(selected.id==='activities'){
+function renderContent(){const editor=$('editor');editor.replaceChildren();editor.classList.toggle('research-cms',selected.id==='research');if(selected.id==='home'){renderHomeEditor(editor);return}if(selected.id==='professor'){renderProfessorEditor(editor);$('count').textContent='';controls();return}if(selected.id==='career'){collection(current.data.career,'career',editor);$('count').textContent=current.data.career.length+'개 항목';controls();return}if(selected.id==='books'){if(!Array.isArray(current.data.books))current.data.books=[];collection(current.data.books,'books',editor);const link=el('a','공개 Books 페이지 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data.books.length+'권';controls();return}if(selected.id==='activities'){
  if(!Array.isArray(current.data.activities))current.data.activities=[];
  editor.append(el('p','원본 Field trip / Gallery에서 확인된 활동을 관리합니다. 요약을 비우면 공개 상세 페이지에도 표시되지 않습니다. 대표 사진은 목록과 상세에, 추가 사진은 상세 갤러리에 표시됩니다. 지도 위치는 장소명·주소를 입력하고 ‘주소로 위치 찾기’에서 실제 지점을 선택하면 자동으로 연결됩니다.','notice'));
  collection(current.data.activities,'activities',editor);
