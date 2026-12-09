@@ -120,7 +120,56 @@ function newItem(array,key){if(key==='activities')return {id:'activity-'+crypto.
  if(key==='theses')return {id:'thesis-'+crypto.randomUUID().slice(0,8),alumniId:'',title:'',author:'',nameEn:'',degree:'master',graduationYear:'',affiliation:'',doi:'',libraryUrl:'',fullTextUrl:'',sourceUrl:''};
  if(key==='researchers')return {id:'researcher-'+crypto.randomUUID().slice(0,8),nameKo:'',nameEn:'',academicStatus:'',group:'ms',interests:'',email:'',initials:'',photo:'',entryYear:'',entrySemester:'',verification:''};if(key==='career')return template(key);if(key==='books')return {id:'book-'+crypto.randomUUID().slice(0,8),title:'',year:new Date().getFullYear(),publisher:'',authors:'',role:'',roleEn:'',summary:'',summaryEn:'',cover:'',url:''};if(key==='columns'||key==='essays')return template(key);if(key==='columns'||key==='essays')return {id:(key==='columns'?'column-':'essay-')+crypto.randomUUID().slice(0,8),title:'',publication:'',date:'',author:'전진형',summary:'',url:'',...(key==='essays'?{genre:'기고'}:{})};if(!array.length)return template(key);if(array[0]&&typeof array[0]==='object'&&!Array.isArray(array[0])){const union={};for(const item of array)for(const [k,v] of Object.entries(item))if(!(k in union))union[k]=v;return blank(union)}return blank(array[0])}
 function recordTitle(item,index){if(typeof item!=='object'||item===null)return String(item)||'새 항목';return item.title||item.nameKo||item.nameEn||item.name||'항목 '+(index+1)}
-function collection(array,key,parent){if(key==='career')sortCareer(array);const section=el('section',undefined,'group'),head=el('div',undefined,'group-head');head.append(el('h2',labels[key]||'등록 자료'));const add=el('button','+ 새 항목','secondary');add.disabled=!token;add.onclick=()=>{array.push(newItem(array,key));changed();render()};head.append(add);section.append(head);if(!array.length)section.append(el('p','등록된 항목이 없습니다.','empty'));array.forEach((item,index)=>{const card=el('details',undefined,'record');const summary=el('summary',recordTitle(item,index));card.append(summary);const area=el('div',undefined,'record-fields');if(item!==null&&typeof item==='object')fields(item,area);else field(array,index,area);const actions=el('div',undefined,'record-actions');for(const [title,delta] of (key==='career'?[]:[['위로',-1],['아래로',1]])){const button=el('button',title,'secondary');button.disabled=!token||index+delta<0||index+delta>=array.length;button.onclick=()=>{[array[index],array[index+delta]]=[array[index+delta],array[index]];changed();render()};actions.append(button)}if(key==='researchers'){
+/* Drag reordering updates the same record array used by GitHub saving. */
+function enablePersonOrdering(section,array,key){
+ if(!['researchers','alumni'].includes(key)||!token)return;
+ const cards=()=>Array.from(section.querySelectorAll(':scope > details.record'));
+ let dragged=-1;
+ cards().forEach((card,index)=>{
+  const summary=card.querySelector(':scope > summary');
+  if(!summary)return;
+  const handle=el('span','⠿','person-drag-handle');
+  handle.title='마우스로 드래그해 순서 변경';
+  handle.setAttribute('aria-label','순서 변경 핸들');
+  handle.setAttribute('role','img');
+  handle.draggable=true;
+  summary.prepend(handle);
+  handle.addEventListener('click',event=>event.preventDefault());
+  handle.addEventListener('dragstart',event=>{
+   dragged=index;
+   event.dataTransfer.effectAllowed='move';
+   event.dataTransfer.setData('text/plain',String(index));
+   card.classList.add('is-dragging');
+  });
+  handle.addEventListener('dragend',()=>{
+   section.querySelectorAll('.record').forEach(x=>x.classList.remove('is-dragging','is-drop-target'));
+   dragged=-1;
+  });
+  card.addEventListener('dragover',event=>{
+   if(dragged<0||dragged===index)return;
+   event.preventDefault();
+   event.dataTransfer.dropEffect='move';
+   cards().forEach(x=>x.classList.remove('is-drop-target'));
+   card.classList.add('is-drop-target');
+  });
+  card.addEventListener('dragleave',event=>{
+   if(!card.contains(event.relatedTarget))card.classList.remove('is-drop-target');
+  });
+  card.addEventListener('drop',event=>{
+   if(dragged<0)return;
+   event.preventDefault();
+   if(dragged!==index){
+    const [person]=array.splice(dragged,1);
+    array.splice(index,0,person);
+    array.forEach((item,position)=>{item.manualOrder=position+1;});
+    changed();render();
+    message('순서를 변경했습니다. 상단의 ‘변경 내용 저장’을 눌러 홈페이지에 반영하세요.');
+   }
+   dragged=-1;
+  });
+ });
+}
+function collection(array,key,parent){if(key==='career')sortCareer(array);const section=el('section',undefined,'group'),head=el('div',undefined,'group-head');head.append(el('h2',labels[key]||'등록 자료'));const add=el('button','+ 새 항목','secondary');add.disabled=!token;add.onclick=()=>{array.push(newItem(array,key));changed();render()};head.append(add);section.append(head);if(!array.length)section.append(el('p','등록된 항목이 없습니다.','empty'));array.forEach((item,index)=>{const card=el('details',undefined,'record');const summary=el('summary',recordTitle(item,index));card.append(summary);const area=el('div',undefined,'record-fields');if(item!==null&&typeof item==='object')fields(item,area);else field(array,index,area);const actions=el('div',undefined,'record-actions');for(const [title,delta] of (key==='career'?[]:[['위로',-1],['아래로',1]])){const button=el('button',title,'secondary');button.disabled=!token||index+delta<0||index+delta>=array.length;button.onclick=()=>{[array[index],array[index+delta]]=[array[index+delta],array[index]];if(key==='researchers'||key==='alumni')array.forEach((item,position)=>{item.manualOrder=position+1});changed();render()};actions.append(button)}if(key==='researchers'){
   const transfer=el('button','졸업생으로 이동','secondary');
   transfer.disabled=!token;
   transfer.onclick=()=>{
@@ -141,7 +190,7 @@ function collection(array,key,parent){if(key==='career')sortCareer(array);const 
   };
   actions.append(transfer);
  }
- const remove=el('button','항목 삭제','danger');remove.disabled=!token;remove.onclick=()=>{if(confirm('이 항목을 삭제할까요? 저장 전까지 홈페이지에는 반영되지 않습니다.')){array.splice(index,1);changed();render()}};actions.append(remove);area.append(actions);card.append(area);section.append(card)});parent.append(section)}
+ const remove=el('button','항목 삭제','danger');remove.disabled=!token;remove.onclick=()=>{if(confirm('이 항목을 삭제할까요? 저장 전까지 홈페이지에는 반영되지 않습니다.')){array.splice(index,1);changed();render()}};actions.append(remove);area.append(actions);card.append(area);section.append(card)});enablePersonOrdering(section,array,key);parent.append(section)}
 function field(object,key,parent){if(key==='id'||(selected.id==='career'&&key==='periodKo'))return;if(key==='photo'||key==='cover'){photoField(object,key,parent);return}const value=object[key],name=selected.id==='news'&&key==='sourceUrl'?'기존 사이트 아카이브 주소 (관리용)':selected.id==='news'&&key==='externalUrl'?'Read story · 원문 출처 주소 (공개용)':selected.id==='professor'&&key==='title'?'직함 (영문)':selected.id==='professor'&&key==='affiliation'?'소속 (영문)':labels[key]||String(key),wrapper=el('label',undefined,'field');wrapper.append(el('span',name));let input;if(typeof value==='boolean'){input=el('input');input.type='checkbox';input.checked=value;input.onchange=()=>{object[key]=input.checked;changed()}}else if(selected.id==='career'&&key==='category'){input=el('select');for(const [v,label] of Object.entries(careerCategories)){const option=el('option',label);option.value=v;input.append(option)}input.value=value;input.onchange=()=>{object[key]=input.value;changed()} }else if(selected.id==='activities'&&key==='category'){
  input=el('select');
  for(const [v,label] of [['fieldwork','Fieldwork / 답사'],['workshop','Workshop / 워크숍'],['exchange','Academic Exchange / 학술·문화 교류'],['lab','Lab Life / 연구실 활동']]){
@@ -268,14 +317,14 @@ function render(){const editor=$('editor');editor.replaceChildren();editor.class
  $('count').textContent=current.data.news.length+'건';controls();return;
  }if(selected.id==='researchers'){
  if(!Array.isArray(current.data.researchers))current.data.researchers=[];
- const tip=el('p','연구원 유형은 Ph.D. / M.S. / Research Interns로 분류합니다. 입학 연도와 전기·후기를 함께 지정하면 각 그룹 안에서 입학이 빠른 연구원부터 자동 정렬합니다. 같은 연도·같은 학기는 국문 이름 기준 가나다순으로 정렬하며, 국문 이름이 없으면 영문 이름을 기준으로 합니다. 입학 정보 미입력자는 뒤에 두고 기존 순서를 유지합니다. 입학 정보는 공개 페이지에 보이지 않습니다.','notice');editor.append(tip);
+ const tip=el('p','카드 왼쪽의 ⠿ 핸들을 드래그하거나 위로·아래로 버튼을 눌러 표시 순서를 변경할 수 있습니다. 순서를 처음 지정하면 입학 연도·학기 자동 정렬보다 관리자 순서가 우선 적용됩니다. 연구원은 공개 홈페이지에서 Ph.D. / M.S. / Research Interns 등의 그룹별로 표시됩니다.','notice');editor.append(tip);
  collection(current.data.researchers,'researchers',editor);
  const link=el('a','공개 Researchers 페이지 보기 ↗','text-link');link.href='../#/people/researchers';link.target='_blank';link.rel='noopener';editor.append(link);
  $('count').textContent=current.data.researchers.length+'명';controls();return;
 }if(selected.id==='alumni'||selected.id==='theses'){
  const key=selected.id;
  if(!Array.isArray(current.data[key]))current.data[key]=[];
- const info=el('p',key==='alumni'?'졸업생 명부는 최신 졸업연도순으로 표시됩니다. 연구원 메뉴에서 「졸업생으로 이동」한 뒤 학위·졸업연도·소속을 입력할 수 있습니다. 연구교수는 학위 졸업연도를 임의로 지정하지 마세요.':'고려대학교 dCollection 개별 상세 주소와 확인된 DOI만 등록하세요. 기존 홈페이지 주소를 학위논문 원문 링크로 사용하지 않습니다.','notice');
+ const info=el('p',key==='alumni'?'카드 왼쪽의 ⠿ 핸들을 드래그하거나 위로·아래로 버튼을 눌러 순서를 지정할 수 있습니다. 수동 순서를 지정하면 최신 졸업연도순 자동 정렬보다 우선 적용됩니다. 연구원 메뉴에서 「졸업생으로 이동」한 뒤 학위·졸업연도·소속을 입력할 수 있습니다.':'고려대학교 dCollection 개별 상세 주소와 확인된 DOI만 등록하세요. 기존 홈페이지 주소를 학위논문 원문 링크로 사용하지 않습니다.','notice');
  editor.append(info);
  collection(current.data[key],key,editor);
  const link=el('a',key==='alumni'?'공개 Alumni Directory 보기 ↗':'공개 Thesis Archive 보기 ↗','text-link');
