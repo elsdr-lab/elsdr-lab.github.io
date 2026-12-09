@@ -298,6 +298,121 @@ function activityPhotosField(photos,parent){
  section.append(footer);
  parent.append(section);
 }
+/* One unified media editor for each Activity: featured photo and extra photos together.
+   Uploads are saved to the same GitHub assets directory as existing photo uploads. */
+function activityMediaEditor(activity,parent){
+ const section=el('section',undefined,'activity-media-editor');
+ const title=el('div',undefined,'activity-media-header');
+ title.append(el('h3','활동 사진 관리'));
+ title.append(el('p','대표사진과 추가 활동 사진을 한곳에서 관리합니다. JPG, PNG, WebP · 사진당 최대 4MB.','notice'));
+ section.append(title);
+ const featured=el('div',undefined,'activity-media-featured');
+ featured.append(el('h4','대표사진'));
+ const main=el('div',undefined,'activity-media-featured-row');
+ const preview=el('div',undefined,'activity-media-cover');
+ function photoUrl(path){
+  if(!path)return '';
+  if(photoPreviews.has(path))return photoPreviews.get(path);
+  try{const value=new URL(path,location.origin+'/');return ['http:','https:'].includes(value.protocol)?value.href:''}catch{return ''}
+ }
+ const coverUrl=photoUrl(activity.photo);
+ if(coverUrl){const img=el('img');img.src=coverUrl;img.alt='대표사진 미리보기';img.loading='lazy';preview.append(img)}
+ else preview.append(el('span','대표사진 없음','activity-media-cover-empty'));
+ main.append(preview);
+ const featuredDrop=makeDrop('대표사진 넣기','사진을 끌어다 놓거나 클릭해서 선택하세요.',false,files=>uploadActivityMedia(files,activity,'featured'));
+ main.append(featuredDrop);featured.append(main);section.append(featured);
+ const gallery=el('div',undefined,'activity-media-extras');
+ gallery.append(el('h4','추가 활동 사진'));
+ const strip=el('div',undefined,'activity-photo-strip');
+ strip.setAttribute('aria-label','등록된 추가 활동 사진');
+ (activity.photos||[]).forEach((url,index)=>{
+  if(!url)return;
+  const tile=el('div',undefined,'activity-photo-tile');
+  const img=el('img');img.alt='추가 활동 사진 '+(index+1);
+  img.loading='lazy';img.src=photoUrl(url);
+  tile.append(img);
+  const remove=el('button','×','activity-photo-remove');
+  remove.type='button';remove.title='이 사진 삭제';
+  remove.setAttribute('aria-label','추가 활동 사진 '+(index+1)+' 삭제');
+  remove.disabled=!token;
+  remove.onclick=()=>{activity.photos.splice(index,1);changed();rerenderActivityOpen(activity)};
+  tile.append(remove);strip.append(tile);
+ });
+ gallery.append(strip);
+ const additionalDrop=makeDrop('+ 추가 사진 업로드','여러 사진을 한 번에 선택하거나 드래그해 넣으세요.',true,files=>uploadActivityMedia(files,activity,'extras'));
+ gallery.append(additionalDrop);
+ section.append(gallery);
+ parent.append(section);
+ function makeDrop(label,hint,multiple,onFiles){
+  const zone=el('label',undefined,'activity-media-dropzone');
+  zone.append(el('strong',label));
+  zone.append(el('small',hint));
+  const input=el('input');
+  input.type='file';input.accept='image/png,image/jpeg,image/webp';
+  input.multiple=multiple;input.disabled=!token;
+  input.setAttribute('aria-label',label);
+  input.onchange=()=>{const files=Array.from(input.files||[]);input.value='';onFiles(files)};
+  zone.append(input);
+  let counter=0;
+  zone.addEventListener('dragenter',event=>{
+   if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
+   event.preventDefault();counter++;zone.classList.add('is-drag-over');
+  });
+  zone.addEventListener('dragover',event=>{
+   if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
+   event.preventDefault();event.dataTransfer.dropEffect='copy';
+  });
+  zone.addEventListener('dragleave',()=>{counter=Math.max(0,counter-1);if(!counter)zone.classList.remove('is-drag-over')});
+  zone.addEventListener('drop',event=>{
+   if(!token||busy)return;
+   event.preventDefault();counter=0;zone.classList.remove('is-drag-over');
+   onFiles(Array.from(event.dataTransfer?.files||[]));
+  });
+  return zone;
+ }
+}
+function rerenderActivityOpen(activity){
+ // Keep the record being edited expanded when the media panel refreshes.
+ const index=(current.data.activities||[]).indexOf(activity);
+ render();
+ const cards=$('editor').querySelectorAll(':scope > .group > details.record');
+ if(index>=0&&cards[index])cards[index].open=true;
+}
+async function uploadActivityMedia(files,activity,role){
+ if(!token||busy||!files.length)return;
+ if(role==='featured')files=files.slice(0,1);
+ const accepted=['image/png','image/jpeg','image/webp'];
+ if(files.some(file=>!accepted.includes(file.type)||!file.size||file.size>4*1024*1024)){
+  message('각 파일은 4MB 이하의 JPG, PNG, WebP 이미지여야 합니다.',true);return;
+ }
+ if(!confirm(files.length+'장 사진을 업로드할까요? 업로드 후 상단의 변경 내용 저장을 눌러야 게시됩니다.'))return;
+ busy=true;controls();
+ const initialToken=token;
+ const failures=[];
+ let uploaded=0;
+ try{
+  for(const file of files){
+   if(token!==initialToken)break;
+   try{
+    const bytes=new Uint8Array(await file.arrayBuffer());let raw='';
+    for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    const extension={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[file.type];
+    const path='assets/uploads/'+crypto.randomUUID()+'.'+extension;
+    await request('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload Activity photo',content:btoa(raw),branch:'main'})});
+    photoPreviews.set(path,'data:'+file.type+';base64,'+btoa(raw));
+    if(role==='featured')activity.photo=path;
+    else{if(!Array.isArray(activity.photos))activity.photos=[];activity.photos.push(path)}
+    uploaded++;
+    message(uploaded+' / '+files.length+'장 업로드 중…');
+   }catch(error){failures.push(file.name+': '+error.message)}
+  }
+ }finally{
+  busy=false;
+  if(uploaded){changed();rerenderActivityOpen(activity)}
+  else controls();
+  message(uploaded+'장 업로드 완료. '+(failures.length?failures.length+'장 실패: '+failures.join('; '):'상단의 ‘변경 내용 저장’을 눌러 적용하세요.'),!!failures.length);
+ }
+}
 /* Address-first location lookup. Photon demo endpoint is used only on explicit admin search.
    Cache per session and throttle requests; never silently publish an ambiguous match. */
 const locationSearchCache=new Map();
@@ -413,7 +528,7 @@ function activityPlacesField(places,parent){
  if(!places.length)section.append(el('p','표시할 장소가 없습니다. 필요할 때 장소를 추가해 주세요.','empty'));
  parent.append(section);
 }
-function fields(object,parent){const grid=el('div',undefined,'fields');for(const key of Object.keys(object)){const value=object[key];if(Array.isArray(value)){if(selected.id==='activities'&&key==='photos'){activityPhotosField(value,grid);continue;}if(selected.id==='activities'&&key==='places'){activityPlacesField(value,grid);continue;}const nested=el('div',undefined,'nested');collection(value,key,nested);grid.append(nested)}else if(value&&typeof value==='object'){const nested=el('section',undefined,'nested');nested.append(el('h3',labels[key]||key));fields(value,nested);grid.append(nested)}else field(object,key,grid)}parent.append(grid)}
+function fields(object,parent){const grid=el('div',undefined,'fields');const isActivity=selected.id==='activities'&&Object.prototype.hasOwnProperty.call(object,'photo')&&Array.isArray(object.photos);if(isActivity)activityMediaEditor(object,grid);for(const key of Object.keys(object)){if(isActivity&&(key==='photo'||key==='photos'))continue;const value=object[key];if(Array.isArray(value)){if(selected.id==='activities'&&key==='photos'){activityPhotosField(value,grid);continue;}if(selected.id==='activities'&&key==='places'){activityPlacesField(value,grid);continue;}const nested=el('div',undefined,'nested');collection(value,key,nested);grid.append(nested)}else if(value&&typeof value==='object'){const nested=el('section',undefined,'nested');nested.append(el('h3',labels[key]||key));fields(value,nested);grid.append(nested)}else field(object,key,grid)}parent.append(grid)}
 
 function renderProfessorEditor(editor){
  const p=current.data.professor;
