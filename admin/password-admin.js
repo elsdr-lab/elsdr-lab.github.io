@@ -346,89 +346,92 @@ function activityPhotosField(photos,parent){
 }
 /* One unified media editor for each Activity: featured photo and extra photos together.
    Uploads are saved to the same GitHub assets directory as existing photo uploads. */
+/* Activity photo library: upload once, select one thumbnail as the cover photo. */
+function activityImageLibrary(activity){
+ return [...new Set([activity.photo,...(Array.isArray(activity.photos)?activity.photos:[])].filter(Boolean))];
+}
+function setActivityImageLibrary(activity,images,featured){
+ activity.photos=[...new Set(images.filter(Boolean))];
+ activity.photo=activity.photos.includes(featured)?featured:(activity.photos[0]||'');
+}
 function activityMediaEditor(activity,parent){
- const section=el('section',undefined,'activity-media-editor');
- const title=el('div',undefined,'activity-media-header');
- title.append(el('h3','활동 사진 관리'));
- title.append(el('p','대표사진과 추가 활동 사진을 한곳에서 관리합니다. JPG, PNG, WebP · 사진당 최대 4MB.','notice'));
- section.append(title);
- const featured=el('div',undefined,'activity-media-featured');
- featured.append(el('h4','대표사진'));
- const main=el('div',undefined,'activity-media-featured-row');
- const preview=el('div',undefined,'activity-media-cover');
- function photoUrl(path){
-  if(!path)return '';
-  if(photoPreviews.has(path))return photoPreviews.get(path);
-  try{const value=new URL(path,location.origin+'/');return ['http:','https:'].includes(value.protocol)?value.href:''}catch{return ''}
- }
- const coverUrl=photoUrl(activity.photo);
- if(coverUrl){const img=el('img');img.src=coverUrl;img.alt='대표사진 미리보기';img.loading='lazy';preview.append(img)}
- else preview.append(el('span','대표사진 없음','activity-media-cover-empty'));
- main.append(preview);
- const featuredDrop=makeDrop('대표사진 넣기','사진을 끌어다 놓거나 클릭해서 선택하세요.',false,files=>uploadActivityMedia(files,activity,'featured'));
- main.append(featuredDrop);featured.append(main);section.append(featured);
- const gallery=el('div',undefined,'activity-media-extras');
- gallery.append(el('h4','추가 활동 사진'));
+ const section=el('section',undefined,'activity-media-editor activity-media-unified');
+ const heading=el('div',undefined,'activity-media-header');
+ heading.append(el('h3','활동 사진 관리'));
+ heading.append(el('p','사진을 한 번만 등록하세요. 올린 사진 중 대표사진으로 사용할 이미지를 선택하면 됩니다.','notice'));
+ section.append(heading);
+ const images=activityImageLibrary(activity);
+ const gallery=el('div',undefined,'activity-media-gallery');
  const strip=el('div',undefined,'activity-photo-strip');
- strip.setAttribute('aria-label','등록된 추가 활동 사진');
- (activity.photos||[]).forEach((url,index)=>{
-  if(!url)return;
-  const tile=el('div',undefined,'activity-photo-tile');
-  const img=el('img');img.alt='추가 활동 사진 '+(index+1);
-  img.loading='lazy';img.src=photoUrl(url);
-  tile.append(img);
+ strip.setAttribute('aria-label','활동 사진 목록과 대표사진 선택');
+ images.forEach((url,index)=>{
+  const tile=el('div',undefined,'activity-photo-tile activity-photo-selectable');
+  const cover=activity.photo===url;
+  tile.classList.toggle('is-featured',cover);
+  const choose=el('button',undefined,'activity-photo-choose');
+  choose.type='button';choose.disabled=!token;
+  choose.setAttribute('aria-label','사진 '+(index+1)+'을 대표사진으로 지정');
+  choose.title=cover?'현재 대표사진':'클릭해서 대표사진 지정';
+  const img=el('img');img.alt='등록된 활동 사진 '+(index+1);img.loading='lazy';
+  try{
+   const u=new URL(url,location.origin+'/');
+   if(['http:','https:'].includes(u.protocol))img.src=photoPreviews.get(url)||u.href;
+  }catch{}
+  choose.append(img);
+  choose.onclick=()=>{
+   if(activity.photo===url)return;
+   setActivityImageLibrary(activity,images,url);
+   changed();rerenderActivityOpen(activity);
+  };
+  tile.append(choose);
+  if(cover)tile.append(el('span','대표사진','activity-photo-featured-badge'));
   const remove=el('button','×','activity-photo-remove');
-  remove.type='button';remove.title='이 사진 삭제';
-  remove.setAttribute('aria-label','추가 활동 사진 '+(index+1)+' 삭제');
+  remove.type='button';remove.title='사진 삭제';
+  remove.setAttribute('aria-label','사진 '+(index+1)+' 삭제');
   remove.disabled=!token;
-  remove.onclick=()=>{activity.photos.splice(index,1);changed();rerenderActivityOpen(activity)};
+  remove.onclick=()=>{
+   const remaining=images.filter((_,i)=>i!==index);
+   setActivityImageLibrary(activity,remaining,activity.photo===url?'':activity.photo);
+   changed();rerenderActivityOpen(activity);
+  };
   tile.append(remove);strip.append(tile);
  });
  gallery.append(strip);
- const additionalDrop=makeDrop('+ 추가 사진 업로드','여러 사진을 한 번에 선택하거나 드래그해 넣으세요.',true,files=>uploadActivityMedia(files,activity,'extras'));
- gallery.append(additionalDrop);
- section.append(gallery);
- parent.append(section);
- function makeDrop(label,hint,multiple,onFiles){
-  const zone=el('label',undefined,'activity-media-dropzone');
-  zone.append(el('strong',label));
-  zone.append(el('small',hint));
-  const input=el('input');
-  input.type='file';input.accept='image/png,image/jpeg,image/webp';
-  input.multiple=multiple;input.disabled=!token;
-  input.setAttribute('aria-label',label);
-  input.onchange=()=>{const files=Array.from(input.files||[]);input.value='';onFiles(files)};
-  zone.append(input);
-  let counter=0;
-  zone.addEventListener('dragenter',event=>{
-   if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
-   event.preventDefault();counter++;zone.classList.add('is-drag-over');
-  });
-  zone.addEventListener('dragover',event=>{
-   if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
-   event.preventDefault();event.dataTransfer.dropEffect='copy';
-  });
-  zone.addEventListener('dragleave',()=>{counter=Math.max(0,counter-1);if(!counter)zone.classList.remove('is-drag-over')});
-  zone.addEventListener('drop',event=>{
-   if(!token||busy)return;
-   event.preventDefault();counter=0;zone.classList.remove('is-drag-over');
-   onFiles(Array.from(event.dataTransfer?.files||[]));
-  });
-  return zone;
- }
+ if(!images.length)gallery.append(el('p','등록된 사진이 없습니다. 아래에 사진을 추가하면 첫 번째 사진이 자동으로 대표사진이 됩니다.','activity-media-empty'));
+ const zone=el('label',undefined,'activity-media-dropzone activity-media-single-upload');
+ zone.append(el('strong','+ 사진 추가'));
+ zone.append(el('small','여러 장 선택 또는 파일을 여기로 드래그 · JPG, PNG, WebP · 장당 4MB 이하'));
+ const input=el('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';
+ input.multiple=true;input.disabled=!token;input.setAttribute('aria-label','활동 사진 추가');
+ input.onchange=()=>{const files=Array.from(input.files||[]);input.value='';uploadActivityMedia(files,activity)};
+ zone.append(input);
+ let entered=0;
+ zone.addEventListener('dragenter',event=>{
+  if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
+  event.preventDefault();entered++;zone.classList.add('is-drag-over');
+ });
+ zone.addEventListener('dragover',event=>{
+  if(!token||busy||!event.dataTransfer?.types?.includes('Files'))return;
+  event.preventDefault();event.dataTransfer.dropEffect='copy';
+ });
+ zone.addEventListener('dragleave',()=>{entered=Math.max(0,entered-1);if(!entered)zone.classList.remove('is-drag-over')});
+ zone.addEventListener('drop',event=>{
+  if(!token||busy)return;
+  event.preventDefault();entered=0;zone.classList.remove('is-drag-over');
+  uploadActivityMedia(Array.from(event.dataTransfer?.files||[]),activity);
+ });
+ gallery.append(zone);section.append(gallery);parent.append(section);
 }
 function rerenderActivityOpen(activity){render();}
-async function uploadActivityMedia(files,activity,role){
+async function uploadActivityMedia(files,activity){
  if(!token||busy||!files.length)return;
- if(role==='featured')files=files.slice(0,1);
  const accepted=['image/png','image/jpeg','image/webp'];
  if(files.some(file=>!accepted.includes(file.type)||!file.size||file.size>4*1024*1024)){
   message('각 파일은 4MB 이하의 JPG, PNG, WebP 이미지여야 합니다.',true);return;
  }
- if(!confirm(files.length+'장 사진을 업로드할까요? 업로드 후 상단의 변경 내용 저장을 눌러야 게시됩니다.'))return;
+ if(!confirm(files.length+'장 사진을 추가할까요? 업로드 후 상단의 변경 내용 저장을 눌러야 게시됩니다.'))return;
  busy=true;controls();
- const initialToken=token;
- const failures=[];
+ const initialToken=token,failures=[];
  let uploaded=0;
  try{
   for(const file of files){
@@ -440,8 +443,9 @@ async function uploadActivityMedia(files,activity,role){
     const path='assets/uploads/'+crypto.randomUUID()+'.'+extension;
     await request('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload Activity photo',content:btoa(raw),branch:'main'})});
     photoPreviews.set(path,'data:'+file.type+';base64,'+btoa(raw));
-    if(role==='featured')activity.photo=path;
-    else{if(!Array.isArray(activity.photos))activity.photos=[];activity.photos.push(path)}
+    const all=activityImageLibrary(activity);
+    all.push(path);
+    setActivityImageLibrary(activity,all,activity.photo||path);
     uploaded++;
     message(uploaded+' / '+files.length+'장 업로드 중…');
    }catch(error){failures.push(file.name+': '+error.message)}
