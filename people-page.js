@@ -159,7 +159,7 @@ function careerCollection(category,label,labelKo){
  const offset=(page-1)*careerState.size;
  const visible=entries.slice(offset,offset+careerState.size);
  const rows=visible.map(item=>
-  '<div class="pp-v2-career-row"><time>'+E(item.period||item.year||"")+'</time><div>'+
+  '<div class="pp-v2-career-row"><time>'+(item.period||item.year?E(item.period||item.year):'<span class="lang-ko pp-v2-year-missing">연도 미입력</span><span class="lang-en pp-v2-year-missing">Year not entered</span>')+'</time><div>'+
   '<strong class="lang-en">'+E(item.title)+'</strong><strong class="lang-ko">'+E(item.titleKo||item.title)+'</strong>'+
   '<p class="lang-en">'+E(item.organization||"")+'</p><p class="lang-ko">'+E(item.organizationKo||item.organization||"")+'</p></div></div>').join("");
  let pagination="";
