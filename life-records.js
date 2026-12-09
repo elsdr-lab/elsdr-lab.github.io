@@ -1314,8 +1314,6 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/goyang-flowers-2024/cover.jpg",
-        "assets/life/activities/photos/goyang-flowers-2024/01.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/02.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/03.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/04.jpg",
