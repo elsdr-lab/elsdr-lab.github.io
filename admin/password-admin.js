@@ -358,7 +358,7 @@ function activityMediaEditor(activity,parent){
  const section=el('section',undefined,'activity-media-editor activity-media-unified');
  const heading=el('div',undefined,'activity-media-header');
  heading.append(el('h3','활동 사진 관리'));
- heading.append(el('p','사진을 한 번만 등록하세요. 올린 사진 중 대표사진으로 사용할 이미지를 선택하면 됩니다.','notice'));
+ heading.append(el('p','① 아래에서 사진을 등록하세요. ② 대표로 보여줄 사진 아래의 ‘대표사진으로 지정’ 버튼을 누르세요. ③ 마지막으로 상단의 ‘변경 내용 저장’을 눌러주세요.','notice'));
  section.append(heading);
  const images=activityImageLibrary(activity);
  const gallery=el('div',undefined,'activity-media-gallery');
@@ -368,23 +368,25 @@ function activityMediaEditor(activity,parent){
   const tile=el('div',undefined,'activity-photo-tile activity-photo-selectable');
   const cover=activity.photo===url;
   tile.classList.toggle('is-featured',cover);
-  const choose=el('button',undefined,'activity-photo-choose');
-  choose.type='button';choose.disabled=!token;
-  choose.setAttribute('aria-label','사진 '+(index+1)+'을 대표사진으로 지정');
-  choose.title=cover?'현재 대표사진':'클릭해서 대표사진 지정';
+  const frame=el('div',undefined,'activity-photo-frame');
   const img=el('img');img.alt='등록된 활동 사진 '+(index+1);img.loading='lazy';
   try{
    const u=new URL(url,location.origin+'/');
    if(['http:','https:'].includes(u.protocol))img.src=photoPreviews.get(url)||u.href;
   }catch{}
-  choose.append(img);
+  frame.append(img);tile.append(frame);
+  const choose=el('button',cover?'✓ 현재 대표사진':'대표사진으로 지정','activity-photo-choose');
+  choose.type='button';choose.disabled=!token||cover;
+  choose.setAttribute('aria-label',cover?'현재 대표사진으로 지정된 사진':'사진 '+(index+1)+'을 대표사진으로 지정');
+  choose.setAttribute('aria-pressed',String(cover));
+  choose.title=cover?'현재 홈페이지 목록의 대표사진':'이 사진을 대표사진으로 지정';
   choose.onclick=()=>{
    if(activity.photo===url)return;
    setActivityImageLibrary(activity,images,url);
    changed();rerenderActivityOpen(activity);
+   message('대표사진을 변경했어요. 상단의 ‘변경 내용 저장’을 눌러 홈페이지에 반영하세요.');
   };
   tile.append(choose);
-  if(cover)tile.append(el('span','대표사진','activity-photo-featured-badge'));
   const remove=el('button','×','activity-photo-remove');
   remove.type='button';remove.title='사진 삭제';
   remove.setAttribute('aria-label','사진 '+(index+1)+' 삭제');
@@ -397,6 +399,7 @@ function activityMediaEditor(activity,parent){
   tile.append(remove);strip.append(tile);
  });
  gallery.append(strip);
+ if(images.length)gallery.append(el('p','초록색 ‘✓ 현재 대표사진’이 표시된 사진이 홈페이지의 목록 대표 이미지로 사용됩니다.','activity-photo-featured-help'));
  if(!images.length)gallery.append(el('p','등록된 사진이 없습니다. 아래에 사진을 추가하면 첫 번째 사진이 자동으로 대표사진이 됩니다.','activity-media-empty'));
  const zone=el('label',undefined,'activity-media-dropzone activity-media-single-upload');
  zone.append(el('strong','+ 사진 추가'));
