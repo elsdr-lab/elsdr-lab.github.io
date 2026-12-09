@@ -98,14 +98,60 @@ function decode(content){const bytes=Uint8Array.from(atob(content.replace(/\s/g,
 function encode(text){const bytes=new TextEncoder().encode(text);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)}
 function parse(source,config){const match=new RegExp('window\\.'+config.variable+'\\s*=\\s*').exec(source);if(!match)throw Error('자료 형식이 변경되어 불러올 수 없습니다.');const start=match.index+match[0].length;const json=source.slice(start).trim().replace(/;\s*$/,'');return {data:JSON.parse(json),prefix:source.slice(0,start)}}
 function serialize(){return current.prefix+JSON.stringify(current.data,null,2).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'}
-async function load(config,force=false){if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 변경을 버리고 이동할까요?'))return;const serial=++loadId;selected=config;dirty=false;current=null;controls();$('editor').replaceChildren();$('editor').setAttribute('aria-busy','true');$('page-title').textContent=config.label;$('page-description').textContent=config.description;
+async function load(config,force=false){if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 변경을 버리고 이동할까요?'))return;
+ if(current)rememberEditorView();
+ const serial=++loadId;selected=config;
+ adminView.menu=config.id;persistAdminView();dirty=false;current=null;controls();$('editor').replaceChildren();$('editor').setAttribute('aria-busy','true');$('page-title').textContent=config.label;$('page-description').textContent=config.description;
  const target=sitemapTarget[config.id];
  const crumb=$('page-breadcrumb');
  if(crumb)crumb.textContent=target?target.group+' / '+target.name:'ELSDR / CONTENT MANAGEMENT';
  const direct=$('page-source-link');
  if(direct)direct.href=target?'../#/'+target.path:'../';
  document.querySelectorAll('#navigation button[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===config.id?'page':'false'));
- if(target){const parent=document.querySelector('#navigation details[data-section="'+target.group+'"]');if(parent)parent.open=true;}message('자료를 불러오는 중입니다.');try{let entry=!force&&cache.get(config.file);if(!entry){const file=await request('/contents/'+config.file+'?ref=main');entry={...parse(decode(file.content),config),sha:file.sha};cache.set(config.file,structuredClone(entry))}if(serial!==loadId)return;current=structuredClone(entry);if(config.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.reset();render();message(token?'수정 후 변경 내용 저장을 누르세요. 저장하면 공개 홈페이지에 반영됩니다.':'읽기 모드입니다. 자료를 확인할 수 있으며, 수정·저장은 GitHub 연결 후 가능합니다.')}catch(e){if(serial===loadId)message(e.message,true)}finally{if(serial===loadId){$('editor').setAttribute('aria-busy','false');controls()}}}
+ if(target){const parent=document.querySelector('#navigation details[data-section="'+target.group+'"]');if(parent)parent.open=true;}message('자료를 불러오는 중입니다.');try{let entry=!force&&cache.get(config.file);if(!entry){const file=await request('/contents/'+config.file+'?ref=main');entry={...parse(decode(file.content),config),sha:file.sha};cache.set(config.file,structuredClone(entry))}if(serial!==loadId)return;current=structuredClone(entry);if(config.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.reset();renderContent();restoreEditorView(config.id);message(token?'수정 후 변경 내용 저장을 누르세요. 저장하면 공개 홈페이지에 반영됩니다.':'읽기 모드입니다. 자료를 확인할 수 있으며, 수정·저장은 GitHub 연결 후 가능합니다.')}catch(e){if(serial===loadId)message(e.message,true)}finally{if(serial===loadId){$('editor').setAttribute('aria-busy','false');controls()}}}
+/* Preserve the selected admin menu, expanded records, and scroll position within this tab.
+   Never store unsaved content or login passwords as part of the UI state. */
+const adminViewStorage='elsdr.admin.view.v1';
+let adminView={menu:'home',sections:{}};
+try{
+ const stored=JSON.parse(sessionStorage.getItem(adminViewStorage)||'null');
+ if(stored&&typeof stored.menu==='string'&&stored.sections&&typeof stored.sections==='object')adminView=stored;
+}catch{}
+function persistAdminView(){
+ try{sessionStorage.setItem(adminViewStorage,JSON.stringify(adminView))}catch{}
+}
+function recordViewKey(node){return node.dataset.viewKey||''}
+function rememberEditorView(){
+ if(!selected||!current)return;
+ const root=$('editor');
+ const expanded=[...root.querySelectorAll('details.record[open]')].map(recordViewKey).filter(Boolean);
+ const state={expanded,scrollY:window.scrollY,scrollX:window.scrollX};
+ adminView.menu=selected.id;
+ adminView.sections[selected.id]=state;
+ persistAdminView();
+}
+function restoreEditorView(menu,{scroll=true}={}){
+ const state=adminView.sections[menu]||{};
+ const expanded=new Set(state.expanded||[]);
+ $('editor').querySelectorAll('details.record').forEach(card=>{
+  if(card.dataset.viewKey)card.open=expanded.has(card.dataset.viewKey);
+ });
+ if(scroll&&Number.isFinite(state.scrollY)){
+  const y=state.scrollY,x=state.scrollX||0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(x,y)));
+ }
+}
+let editorViewScrollTimer;
+window.addEventListener('scroll',()=>{
+ if(!current||!selected)return;
+ clearTimeout(editorViewScrollTimer);
+ editorViewScrollTimer=setTimeout(rememberEditorView,140);
+},{passive:true});
+$('editor').addEventListener('toggle',event=>{
+ if(event.target.matches?.('details.record'))requestAnimationFrame(rememberEditorView);
+},true);
+window.addEventListener('pagehide',()=>{if(current)rememberEditorView()});
+
 function blank(value,key=''){if(Array.isArray(value))return [];if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,blank(v,k)]));if(key==='id')return 'record-'+crypto.randomUUID().slice(0,8);if(key==='year')return new Date().getFullYear();if(typeof value==='number')return 0;if(typeof value==='boolean')return false;if(['type','theme','group','category','status'].includes(key))return value;return ''}
 function careerDateKey(item){
  const value=String(item.period||item.year||"").trim();
@@ -169,7 +215,7 @@ function enablePersonOrdering(section,array,key){
   });
  });
 }
-function collection(array,key,parent){if(key==='career')sortCareer(array);const section=el('section',undefined,'group'),head=el('div',undefined,'group-head');head.append(el('h2',labels[key]||'등록 자료'));const add=el('button','+ 새 항목','secondary');add.disabled=!token;add.onclick=()=>{array.push(newItem(array,key));changed();render()};head.append(add);section.append(head);if(!array.length)section.append(el('p','등록된 항목이 없습니다.','empty'));array.forEach((item,index)=>{const card=el('details',undefined,'record');const summary=el('summary',recordTitle(item,index));card.append(summary);const area=el('div',undefined,'record-fields');if(item!==null&&typeof item==='object')fields(item,area);else field(array,index,area);const actions=el('div',undefined,'record-actions');for(const [title,delta] of (key==='career'?[]:[['위로',-1],['아래로',1]])){const button=el('button',title,'secondary');button.disabled=!token||index+delta<0||index+delta>=array.length;button.onclick=()=>{[array[index],array[index+delta]]=[array[index+delta],array[index]];if(key==='researchers'||key==='alumni')array.forEach((item,position)=>{item.manualOrder=position+1});changed();render()};actions.append(button)}if(key==='researchers'){
+function collection(array,key,parent){if(key==='career')sortCareer(array);const section=el('section',undefined,'group'),head=el('div',undefined,'group-head');head.append(el('h2',labels[key]||'등록 자료'));const add=el('button','+ 새 항목','secondary');add.disabled=!token;add.onclick=()=>{array.push(newItem(array,key));changed();render()};head.append(add);section.append(head);if(!array.length)section.append(el('p','등록된 항목이 없습니다.','empty'));array.forEach((item,index)=>{const card=el('details',undefined,'record');card.dataset.viewKey=key+':'+String(item&&typeof item==='object'?(item.id||index):index);const summary=el('summary',recordTitle(item,index));card.append(summary);const area=el('div',undefined,'record-fields');if(item!==null&&typeof item==='object')fields(item,area);else field(array,index,area);const actions=el('div',undefined,'record-actions');for(const [title,delta] of (key==='career'?[]:[['위로',-1],['아래로',1]])){const button=el('button',title,'secondary');button.disabled=!token||index+delta<0||index+delta>=array.length;button.onclick=()=>{[array[index],array[index+delta]]=[array[index+delta],array[index]];if(key==='researchers'||key==='alumni')array.forEach((item,position)=>{item.manualOrder=position+1});changed();render()};actions.append(button)}if(key==='researchers'){
   const transfer=el('button','졸업생으로 이동','secondary');
   transfer.disabled=!token;
   transfer.onclick=()=>{
@@ -371,13 +417,7 @@ function activityMediaEditor(activity,parent){
   return zone;
  }
 }
-function rerenderActivityOpen(activity){
- // Keep the record being edited expanded when the media panel refreshes.
- const index=(current.data.activities||[]).indexOf(activity);
- render();
- const cards=$('editor').querySelectorAll(':scope > .group > details.record');
- if(index>=0&&cards[index])cards[index].open=true;
-}
+function rerenderActivityOpen(activity){render();}
 async function uploadActivityMedia(files,activity,role){
  if(!token||busy||!files.length)return;
  if(role==='featured')files=files.slice(0,1);
@@ -548,7 +588,7 @@ function renderProfessorEditor(editor){
  const link=el('a','공개 Professor 페이지 보기 ↗','text-link');link.href='../#/people/professor';link.target='_blank';link.rel='noopener';editor.append(link);
 }
 
-function render(){const editor=$('editor');editor.replaceChildren();editor.classList.toggle('research-cms',selected.id==='research');if(selected.id==='professor'){renderProfessorEditor(editor);$('count').textContent='';controls();return}if(selected.id==='career'){collection(current.data.career,'career',editor);$('count').textContent=current.data.career.length+'개 항목';controls();return}if(selected.id==='books'){if(!Array.isArray(current.data.books))current.data.books=[];collection(current.data.books,'books',editor);const link=el('a','공개 Books 페이지 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data.books.length+'권';controls();return}if(selected.id==='activities'){
+function renderContent(){const editor=$('editor');editor.replaceChildren();editor.classList.toggle('research-cms',selected.id==='research');if(selected.id==='professor'){renderProfessorEditor(editor);$('count').textContent='';controls();return}if(selected.id==='career'){collection(current.data.career,'career',editor);$('count').textContent=current.data.career.length+'개 항목';controls();return}if(selected.id==='books'){if(!Array.isArray(current.data.books))current.data.books=[];collection(current.data.books,'books',editor);const link=el('a','공개 Books 페이지 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data.books.length+'권';controls();return}if(selected.id==='activities'){
  if(!Array.isArray(current.data.activities))current.data.activities=[];
  editor.append(el('p','원본 Field trip / Gallery에서 확인된 활동을 관리합니다. 요약을 비우면 공개 상세 페이지에도 표시되지 않습니다. 대표 사진은 목록과 상세에, 추가 사진은 상세 갤러리에 표시됩니다. 지도 위치는 장소명·주소를 입력하고 ‘주소로 위치 찾기’에서 실제 지점을 선택하면 자동으로 연결됩니다.','notice'));
  collection(current.data.activities,'activities',editor);
@@ -583,11 +623,23 @@ function render(){const editor=$('editor');editor.replaceChildren();editor.class
  $('count').textContent=current.data[key].length+(key==='alumni'?'명':'편');controls();return;
 }
 if(selected.id==='columns'||selected.id==='essays'){const key=selected.id;if(!Array.isArray(current.data[key]))current.data[key]=[];collection(current.data[key],key,editor);const tip=el('p',key==='columns'?'신문사 원문 링크와 실제 발행일을 입력하세요.':'에세이·연재 기고는 저자 확인 후 등록하세요. 원문이 공개된 경우 해당 매체의 직접 링크를 입력하세요.','notice');editor.append(tip);const link=el('a','공개 Books & Writings 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data[key].length+'개 항목';controls();return}if(selected.id==='people'){const {professor,career,...other}=current.data;fields(other,editor);$('count').textContent='';controls();return}if(selected.id==='research'&&window.ELSDRResearchEditor){window.ELSDRResearchEditor.render({data:current.data,editor,editable:!!token,changed,message,save:()=>$('save').click()});$('count').textContent=current.data.length+'개 항목';controls();return}if(Array.isArray(current.data)){collection(current.data,selected.id,editor);$('count').textContent=current.data.length+'개 항목'}else{fields(current.data,editor);$('count').textContent=''}controls()}
+function render(){
+ const active=document.activeElement;
+ const focusKey=active?.closest?.('details.record')?.dataset.viewKey;
+ const focusSelector=active?.matches?.('summary')?'summary':null;
+ if(current)rememberEditorView();
+ renderContent();
+ if(current)restoreEditorView(selected.id);
+ if(focusKey&&focusSelector){
+  const card=[...$('editor').querySelectorAll('details.record')].find(x=>x.dataset.viewKey===focusKey);
+  card?.querySelector(focusSelector)?.focus({preventScroll:true});
+ }
+}
 function validate(value,path=''){if(Array.isArray(value)){const ids=value.filter(x=>x&&typeof x==='object'&&'id'in x).map(x=>x.id);if(ids.some(x=>!x)||new Set(ids).size!==ids.length)throw Error('고유 ID가 비어 있거나 중복되었습니다: '+path);value.forEach((v,i)=>validate(v,path+'/'+i))}else if(value&&typeof value==='object'){for(const [key,v]of Object.entries(value)){if(typeof v==='string'&&/^(url|sourceUrl|externalUrl|downloadUrl|fullTextUrl|libraryUrl|photo|cover)$/i.test(key)&&v){const resolved=new URL(v,location.origin+'/');if(!['http:','https:'].includes(resolved.protocol))throw Error('링크에는 http 또는 https 주소를 입력하세요: '+(labels[key]||key));if((key==='photo'||key==='cover')&&/\.svg(?:\?|$)/i.test(resolved.pathname))throw Error('사진에는 PNG, JPG, WebP를 사용하세요.')}if(typeof v==='number'&&!Number.isFinite(v))throw Error('숫자 입력을 확인하세요.');validate(v,path+'/'+key)}}}
 $('connect-form').onsubmit=event=>{event.preventDefault();$('github-login').click()};
 $('disconnect').onclick=()=>{if(busy)return;if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 연결을 해제할까요?'))return;forgetSession();token='';dirty=false;cache.clear();$('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;load(selected,true)};
 $('reload').onclick=()=>load(selected,true);
-$('save').onclick=async()=>{if(!token||busy||!current||!dirty)return;try{if(selected.id==='career'){sortCareer(current.data.career);current.data.career.forEach(item=>delete item.periodKo)}validate(current.data);if(selected.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.validate(current.data)}catch(e){message(e.message,true);return}if(!confirm(selected.id==='research'?'연구성과 변경을 GitHub에 저장할까요? 공개 상태의 자료만 홈페이지에 표시됩니다.':'변경 내용을 저장하고 공개 홈페이지에 반영할까요?'))return;busy=true;controls();message('GitHub에 저장하는 중입니다. 페이지를 닫지 마세요.');try{const latest=await request('/contents/'+selected.file+'?ref=main');if(latest.sha!==current.sha)throw Error('다른 관리자가 이 자료를 수정했습니다. 입력 내용을 복사해 보관한 뒤 다시 불러오세요. 기존 자료는 덮어쓰지 않았습니다.');const saved=await request('/contents/'+selected.file,{method:'PUT',body:JSON.stringify({message:'Update '+selected.label+' from ELSDR admin',content:encode(serialize()),sha:current.sha,branch:'main'})});current.sha=saved.content.sha;dirty=false;cache.set(selected.file,structuredClone(current));if(selected.id==='career')render();message('저장했습니다. 홈페이지 반영에는 몇 분이 걸릴 수 있습니다.');const link=el('a','저장된 변경 기록 보기 ↗','saved-link');link.href=saved.commit.html_url;link.target='_blank';link.rel='noopener';$('status').append(link)}catch(e){message(e.message,true)}finally{busy=false;controls()}};
+$('save').onclick=async()=>{if(!token||busy||!current||!dirty)return;try{if(selected.id==='career'){sortCareer(current.data.career);current.data.career.forEach(item=>delete item.periodKo)}validate(current.data);if(selected.id==='research'&&window.ELSDRResearchEditor)window.ELSDRResearchEditor.validate(current.data)}catch(e){message(e.message,true);return}if(!confirm(selected.id==='research'?'연구성과 변경을 GitHub에 저장할까요? 공개 상태의 자료만 홈페이지에 표시됩니다.':'변경 내용을 저장하고 공개 홈페이지에 반영할까요?'))return;busy=true;controls();message('GitHub에 저장하는 중입니다. 페이지를 닫지 마세요.');try{const latest=await request('/contents/'+selected.file+'?ref=main');if(latest.sha!==current.sha)throw Error('다른 관리자가 이 자료를 수정했습니다. 입력 내용을 복사해 보관한 뒤 다시 불러오세요. 기존 자료는 덮어쓰지 않았습니다.');const saved=await request('/contents/'+selected.file,{method:'PUT',body:JSON.stringify({message:'Update '+selected.label+' from ELSDR admin',content:encode(serialize()),sha:current.sha,branch:'main'})});current.sha=saved.content.sha;dirty=false;cache.set(selected.file,structuredClone(current));if(selected.id==='career')render();rememberEditorView();message('저장했습니다. 홈페이지 반영에는 몇 분이 걸릴 수 있습니다.');const link=el('a','저장된 변경 기록 보기 ↗','saved-link');link.href=saved.commit.html_url;link.target='_blank';link.rel='noopener';$('status').append(link)}catch(e){message(e.message,true)}finally{busy=false;controls()}};
 async function uploadImage(file,object,key,input,onUploaded){if(!file||busy)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>4*1024*1024){message('4MB 이하의 PNG, JPG, WebP 사진을 선택하세요.',true);return}if(!confirm('이 사진을 공개 홈페이지 저장소에 업로드할까요?'))return;busy=true;controls();const originalToken=token;try{const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));const extension={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[file.type];const path=(key==='cover'?'assets/people/books/':selected.id==='professor'?'assets/people/professor-':'assets/uploads/')+crypto.randomUUID()+'.'+extension;await request('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload website photo',content:btoa(raw),branch:'main'})});if(token!==originalToken)return;object[key]=path;photoPreviews.set(path,'data:'+file.type+';base64,'+btoa(raw));input.value='';changed();if(onUploaded)onUploaded();message('사진을 업로드했습니다. 항목에도 적용하려면 변경 내용 저장을 누르세요.')}catch(e){message(e.message,true)}finally{busy=false;controls()}}
 /* Admin navigation follows the public site map. View-only entries open the live page. */
 const siteMap=[
@@ -663,6 +715,6 @@ $('connect-panel').open=true;
    $('connection').textContent='읽기 모드';$('disconnect').hidden=true;$('connect-panel').open=true;
   }
  }
- await load(configs[0]);
+ await load(configs.find(config=>config.id===adminView.menu)||configs[0]);
 })();
 })();
