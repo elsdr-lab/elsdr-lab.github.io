@@ -844,3 +844,23 @@ body.ko .pp-page #people-professor-career .lang-en,
 body:not(.ko) .pp-page #people-professor-career .lang-ko{display:none!important}
 body.ko .pp-page #people-professor-career .lang-ko,
 body:not(.ko) .pp-page #people-professor-career .lang-en{display:block}
+
+
+/* Two-column Career & Activities category layout: compact desktop, single-column mobile. */
+@media(min-width:901px){
+ .pp-page #people-professor-career #pp-v2-career-collections{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:24px;align-items:start;
+ }
+ .pp-page #people-professor-career .pp-v2-collection{min-width:0;margin:0}
+ .pp-page #people-professor-career .pp-v2-career-row{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:8px 3px}
+ .pp-page #people-professor-career .pp-v2-category-head h3{font-size:clamp(17px,1.75vw,22px)}
+ .pp-page #people-professor-career .pp-v2-career-row strong{font-size:13px;overflow-wrap:anywhere}
+ .pp-page #people-professor-career .pp-v2-career-row p{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .pp-page #people-professor-career #pp-v2-career-collections{column-gap:20px}
+ .pp-page #people-professor-career .pp-v2-career-row{grid-template-columns:94px minmax(0,1fr);gap:10px}
+}
+@media(max-width:900px){
+ .pp-page #people-professor-career #pp-v2-career-collections{display:block}
+}
