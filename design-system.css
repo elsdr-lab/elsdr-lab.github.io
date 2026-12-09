@@ -568,3 +568,81 @@ body.site-search-active{overflow:hidden}
  .page.st-v2-page #v2-study-resources{padding-top:35px!important}
  .page.ct-v2-page .ct-section-heading{margin-bottom:24px!important}
 }
+
+
+/* 2026-12-09: unified top-of-page spacing, based on People page reference.
+   Same eyebrow / title / primary navigation rhythm across main sections. */
+#about-page .ab-page-intro,
+#research-archive-v2 .rs-main,
+.page.st-v2-page .st-inner,
+.page.lf-v2-page .lf-inner,
+.page.ct-v2-page .ct-content{
+  padding-top:30px!important;
+}
+#about-page .ab-page-intro{
+  padding-bottom:0!important;
+  margin-bottom:26px!important;
+}
+#about-page .ab-page-kicker,
+#research-archive-v2 .ra-header .ra-eyebrow,
+.page.st-v2-page .st-head .st-eyebrow,
+.page.lf-v2-page .lf-page-head .lf-kicker,
+.page.ct-v2-page .ct-intro .ct-eyebrow{
+  display:block;font-size:10px!important;letter-spacing:1.7px!important;
+  font-weight:700;color:#536d5e;margin:0 0 15px!important;
+}
+#about-page .ab-page-intro h1,
+#research-archive-v2 .ra-header h1,
+.page.st-v2-page .st-head h1,
+.page.lf-v2-page .lf-page-head h1,
+.page.ct-v2-page .ct-intro h1{
+  font-family:"IBM Plex Sans","Pretendard",sans-serif;
+  font-size:clamp(44px,5vw,65px)!important;
+  line-height:1.02!important;letter-spacing:-2.6px!important;
+  font-weight:500;margin:0!important;
+}
+#about-page .ab-page-intro h1 span,
+#research-archive-v2 .ra-header h1 span,
+.page.st-v2-page .st-head h1 span,
+.page.ct-v2-page .ct-intro h1 span{color:#8caab1}
+.page.lf-v2-page .lf-page-head h1 em{font-style:normal;color:#536d5e}
+#about-page .ab-sections-nav,
+.page.st-v2-page .st-nav,
+.page.lf-v2-page .lf-tabs{
+  margin-top:0!important;
+}
+#research-archive-v2 .ra-header,
+.page.st-v2-page .st-head,
+.page.lf-v2-page .lf-page-head,
+.page.ct-v2-page .ct-intro{
+  margin:0 0 26px!important;
+}
+.page.st-v2-page .st-head-row,
+.page.lf-v2-page .lf-header-flex,
+.page.ct-v2-page .ct-intro-row{
+  margin:0!important;padding:0!important;min-height:0!important;
+}
+.page.ct-v2-page .ct-intro h1,
+.page.st-v2-page .st-head h1,
+.page.lf-v2-page .lf-page-head h1{margin-bottom:0!important}
+#about-page .ab-vision{padding-top:38px!important}
+#research-archive-v2 .ra-filter-toolbar{margin-top:0!important}
+.page.ct-v2-page .ct-location{padding-top:12px!important}
+@media(max-width:768px){
+ #about-page .ab-page-intro,
+ #research-archive-v2 .rs-main,
+ .page.st-v2-page .st-inner,
+ .page.lf-v2-page .lf-inner,
+ .page.ct-v2-page .ct-content{padding-top:20px!important}
+ #about-page .ab-page-intro{margin-bottom:20px!important}
+ #research-archive-v2 .ra-header,
+ .page.st-v2-page .st-head,
+ .page.lf-v2-page .lf-page-head,
+ .page.ct-v2-page .ct-intro{margin-bottom:20px!important}
+ #about-page .ab-page-intro h1,
+ #research-archive-v2 .ra-header h1,
+ .page.st-v2-page .st-head h1,
+ .page.lf-v2-page .lf-page-head h1,
+ .page.ct-v2-page .ct-intro h1{font-size:clamp(40px,8vw,54px)!important}
+ #about-page .ab-vision{padding-top:26px!important}
+}
