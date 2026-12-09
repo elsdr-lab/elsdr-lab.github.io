@@ -627,7 +627,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2026,
       "affiliation": "한국수자원공사",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -638,7 +638,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2026,
       "affiliation": "한국수자원공사",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -649,7 +649,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "넥서스환경디자인연구원(주)",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -660,7 +660,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -671,7 +671,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "국회 사무처",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -682,7 +682,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "한국환경연구원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -693,7 +693,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "국립산림과학원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -704,7 +704,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "(주)행복한 조경 대표이사/부설연구소장",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -715,7 +715,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "경기도 광주시청 공무원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -726,7 +726,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "국가녹색기술연구소",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -737,7 +737,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -748,7 +748,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "공주대학교 조경학과 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -759,7 +759,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": "",
       "affiliation": "서울과학종합대학원대학교 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": "기존 사이트 연구교수 기록. 학위 졸업연도와 구분해 관리"
     },
     {
@@ -770,7 +770,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "경기대명고등학교 교사",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -781,7 +781,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "노스캐롤라이나주립대학교 박사과정",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -792,7 +792,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "서울대학교 박사과정",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -803,7 +803,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2021,
       "affiliation": "전북대학교 생태조경디자인학과 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -814,7 +814,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2021,
       "affiliation": "동아대학교 조경학과 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -825,7 +825,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": "",
       "affiliation": "서울대학교 아시아연구소 선임연구원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": "기존 사이트 연구교수 기록. 학위 졸업연도와 구분해 관리"
     },
     {
@@ -836,7 +836,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2020,
       "affiliation": "",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -847,7 +847,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "강원대학교 생태조경디자인학과 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -858,7 +858,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -869,7 +869,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "국토연구원 국가균형발전지원센터 전문연구원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -880,7 +880,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "안산 조경건설㈜ 대표",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -891,7 +891,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2017,
       "affiliation": "(주)지역계획연구소 누리넷 대표",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -902,7 +902,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2017,
       "affiliation": "퍼듀대학교 토목공학과 박사과정",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -913,7 +913,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2017,
       "affiliation": "고려대학교 환경생태공학과 박사과정",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -924,7 +924,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2016,
       "affiliation": "에이원 골프 대표",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -935,7 +935,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2016,
       "affiliation": "(주) 그린인프라연구소",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -946,7 +946,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "동아보건대학교 레저조경전공 조교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -957,7 +957,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2014,
       "affiliation": "국가녹색기술연구소",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -968,7 +968,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2013,
       "affiliation": "환경보전협회 수변생태관리처 생태조성부",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -979,7 +979,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "국립농업과학원 농촌환경자원과 농업연구사",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -990,7 +990,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2013,
       "affiliation": "농어촌공사 지역개발본부팀",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1001,7 +1001,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2011,
       "affiliation": "환경부 온실가스종합정보센터",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1012,7 +1012,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2011,
       "affiliation": "한양대학교 산학협력단",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1023,7 +1023,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2011,
       "affiliation": "경기연구원 균형발전본부 연구위원",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1034,7 +1034,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2009,
       "affiliation": "CJ 대한통운",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1045,7 +1045,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2009,
       "affiliation": "",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     },
     {
@@ -1056,7 +1056,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2013,
       "affiliation": "고려대학교 환경생태공학부 부교수",
       "field": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "sourceNote": ""
     }
   ],
@@ -1073,7 +1073,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000306291.11009.0300430",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000306291",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000306291",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-02-master",
@@ -1087,7 +1087,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000306328.11009.0300460",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000306328",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000306328",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-03-doctor",
@@ -1101,7 +1101,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000305942.11009.0003326",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000305942",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000305942",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-04-master",
@@ -1115,7 +1115,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000305714.11009.0003264",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000305714",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000305714",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-1",
@@ -1126,7 +1126,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "국회 사무처",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000292114",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-05",
       "doi": "10.23186/korea.000000292114.11009.0001893",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000292114"
@@ -1140,7 +1140,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2025,
       "affiliation": "한국환경연구원",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000292099",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-06",
       "doi": "10.23186/korea.000000292099.11009.0001893",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000292099"
@@ -1154,7 +1154,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "국립산림과학원",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000289263",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-07",
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000289263"
@@ -1168,7 +1168,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2024,
       "affiliation": "(주)행복한 조경 대표이사/부설연구소장",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000280081",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-08",
       "doi": "10.23186/korea.000000280081.11009.0000385",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000280081"
@@ -1182,7 +1182,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "경기도 광주시청 공무원",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000269756",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-09",
       "doi": "10.23186/korea.000000269756.11009.0001418",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000269756"
@@ -1196,7 +1196,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "국가녹색기술연구소",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000270450",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-10",
       "doi": "10.23186/korea.000000270450.11009.0001405",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000270450"
@@ -1210,7 +1210,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2023,
       "affiliation": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-11",
       "doi": "",
       "libraryUrl": ""
@@ -1224,7 +1224,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "공주대학교 조경학과 조교수",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000269180",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-12",
       "doi": "10.23186/korea.000000269180.11009.0001368",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000269180"
@@ -1238,7 +1238,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "경기대명고등학교 교사",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000257832",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-14",
       "doi": "10.23186/korea.000000257832.11009.0001228",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000257832"
@@ -1252,7 +1252,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "노스캐롤라이나주립대학교 박사과정",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-15",
       "doi": "",
       "libraryUrl": ""
@@ -1266,7 +1266,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2022,
       "affiliation": "서울대학교 박사과정",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000257830",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-16",
       "doi": "10.23186/korea.000000257830.11009.0001242",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000257830"
@@ -1280,7 +1280,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2021,
       "affiliation": "전북대학교 생태조경디자인학과 조교수",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000252179",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-17",
       "doi": "10.23186/korea.000000252179.11009.0001239",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000252179"
@@ -1297,7 +1297,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-14",
@@ -1308,7 +1308,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2020,
       "affiliation": "",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000127498",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-20",
       "doi": "10.23186/korea.000000127498.11009.0000943",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000127498"
@@ -1322,7 +1322,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "강원대학교 생태조경디자인학과 조교수",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081427",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-21",
       "doi": "10.23186/korea.000000081427.11009.0000819",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081427"
@@ -1339,7 +1339,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000081754.11009.0000814",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081754",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081754",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-16",
@@ -1350,7 +1350,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "graduationYear": 2018,
       "affiliation": "국토연구원 국가균형발전지원센터 전문연구원",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000080676",
-      "sourceUrl": "https://edesign.korea.ac.kr/30",
+      "sourceUrl": "",
       "alumniId": "alumni-legacy-23",
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000080676"
@@ -1367,7 +1367,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000280464.11009.0000382",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000280464",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000280464",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-24-master",
@@ -1381,7 +1381,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-25-doctor",
@@ -1395,7 +1395,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000076968",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000076968",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-26-master",
@@ -1409,7 +1409,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-27-master",
@@ -1423,7 +1423,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-28-master",
@@ -1437,7 +1437,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000066206",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000066206",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-29-master",
@@ -1451,7 +1451,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000066082",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000066082",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-30-doctor",
@@ -1465,7 +1465,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-30-master",
@@ -1479,7 +1479,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-31-master",
@@ -1493,7 +1493,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000052998",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000052998",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-32-master",
@@ -1507,7 +1507,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038133",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038133",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-33-doctor",
@@ -1521,7 +1521,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "10.23186/korea.000000081342.11009.0000819",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081342",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000081342",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-33-master",
@@ -1535,7 +1535,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038500",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038500",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-34-master",
@@ -1549,7 +1549,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038054",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000038054",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-35-master",
@@ -1563,7 +1563,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000027041",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000027041",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-36-master",
@@ -1577,7 +1577,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000024560",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000024560",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-37-master",
@@ -1591,7 +1591,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-38-master",
@@ -1605,7 +1605,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000009893",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000009893",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-39-master",
@@ -1619,7 +1619,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000009636",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000009636",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-40-doctor",
@@ -1633,7 +1633,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000039270",
       "fullTextUrl": "https://dcollection.korea.ac.kr/srch/srchDetail/000000039270",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     },
     {
       "id": "thesis-legacy-40-master",
@@ -1647,7 +1647,7 @@ window.ELSDR_PEOPLE_RECORDS={
       "doi": "",
       "libraryUrl": "",
       "fullTextUrl": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/30"
+      "sourceUrl": ""
     }
   ]
 };
