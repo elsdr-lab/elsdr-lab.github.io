@@ -120,3 +120,17 @@ main{margin-left:260px}
 #editor .activity-media-unified .activity-media-single-upload{min-height:92px}
 #editor .activity-media-empty{font-size:12px;color:#708573;margin:2px 0 14px}
 @media(max-width:650px){#editor .activity-photo-selectable{width:135px;flex-basis:135px;height:103px}}
+
+/* Activity photo chooser: explicit per-thumbnail button, unmistakable active state. */
+#editor .activity-media-unified .activity-media-header .notice{font-size:12px;line-height:1.8;color:#4b6754;margin-top:9px}
+#editor .activity-media-unified .activity-photo-strip{gap:14px;padding:8px 5px 16px}
+#editor .activity-media-unified .activity-photo-selectable{flex:0 0 180px;width:180px;height:auto;min-height:165px;display:flex;flex-direction:column;overflow:visible;background:#fff;border:1px solid #d0dcd1;outline:none;box-shadow:0 1px 2px rgba(29,55,36,.05)}
+#editor .activity-media-unified .activity-photo-selectable.is-featured{border:2px solid #426a4f;outline:0;background:#eff5ef;box-shadow:0 0 0 2px rgba(66,106,79,.14)}
+#editor .activity-photo-frame{width:100%;height:116px;overflow:hidden;background:#e0e9df}
+#editor .activity-photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+#editor .activity-media-unified .activity-photo-choose{display:block;width:100%;min-height:42px;height:auto;padding:10px 6px;margin:0;background:#fff;color:#3d6449;border:0;border-top:1px solid #d0dcd1;font-size:12px;font-weight:700;letter-spacing:0;text-align:center;white-space:normal;cursor:pointer}
+#editor .activity-media-unified .activity-photo-choose:hover:not(:disabled){background:#e5efe6;color:#254e34;filter:none}
+#editor .activity-media-unified .activity-photo-choose[aria-pressed=true],#editor .activity-media-unified .activity-photo-choose[aria-pressed=true]:disabled{background:#426a4f;color:#fff;opacity:1;cursor:default;border-top:0}
+#editor .activity-media-unified .activity-photo-remove{top:6px;right:6px;z-index:4}
+#editor .activity-photo-featured-help{margin:4px 0 18px;font-size:11px;color:#53735c;line-height:1.6}
+@media(max-width:650px){#editor .activity-media-unified .activity-photo-selectable{width:156px;flex-basis:156px;min-height:151px}#editor .activity-photo-frame{height:103px}}
