@@ -1209,7 +1209,7 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/greenboat-2025/02.jpg",
+        "assets/life/activities/photos/greenboat-2025/cover.jpg",
         "assets/life/activities/photos/greenboat-2025/03.jpg",
         "assets/life/activities/photos/greenboat-2025/04.jpg",
         "assets/life/activities/photos/greenboat-2025/05.jpg"
@@ -1268,8 +1268,6 @@ window.ELSDR_LIFE_RECORDS={
       ],
       "photos": [
         "assets/life/activities/photos/seoulforest-trip-2024/cover.jpg",
-        "assets/life/activities/photos/seoulforest-trip-2024/01.jpg",
-        "assets/life/activities/photos/seoulforest-trip-2024/02.jpg",
         "assets/life/activities/photos/seoulforest-trip-2024/03.jpg",
         "assets/life/activities/photos/seoulforest-trip-2024/04.jpg",
         "assets/life/activities/photos/seoulforest-trip-2024/05.jpg",
@@ -1290,7 +1288,6 @@ window.ELSDR_LIFE_RECORDS={
       "places": [],
       "photos": [
         "assets/life/activities/photos/norman-foster-2024/cover.jpg",
-        "assets/life/activities/photos/norman-foster-2024/01.jpg",
         "assets/life/activities/photos/norman-foster-2024/02.jpg",
         "assets/life/activities/photos/norman-foster-2024/03.jpg",
         "assets/life/activities/photos/norman-foster-2024/04.jpg",
@@ -1314,7 +1311,7 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/goyang-flowers-2024/02.jpg",
+        "assets/life/activities/photos/goyang-flowers-2024/cover.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/03.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/04.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/05.jpg"
@@ -1333,7 +1330,7 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/siheung-valley-2023/02.jpg",
+        "assets/life/activities/photos/siheung-valley-2023/cover.jpg",
         "assets/life/activities/photos/siheung-valley-2023/03.jpg",
         "assets/life/activities/photos/siheung-valley-2023/04.jpg",
         "assets/life/activities/photos/siheung-valley-2023/05.jpg"
@@ -1352,7 +1349,7 @@ window.ELSDR_LIFE_RECORDS={
       "eventId": "",
       "places": [],
       "photos": [
-        "assets/life/activities/photos/sejong-arboretum-2023/02.jpg",
+        "assets/life/activities/photos/sejong-arboretum-2023/cover.jpg",
         "assets/life/activities/photos/sejong-arboretum-2023/03.jpg",
         "assets/life/activities/photos/sejong-arboretum-2023/04.jpg",
         "assets/life/activities/photos/sejong-arboretum-2023/05.jpg",
@@ -1387,7 +1384,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/gyeongju-workshop-2026/cover.jpg",
       "photos": [
         "assets/life/activities/photos/gyeongju-workshop-2026/cover.jpg",
-        "assets/life/activities/photos/gyeongju-workshop-2026/01.jpg",
         "assets/life/activities/photos/gyeongju-workshop-2026/02.jpg",
         "assets/life/activities/photos/gyeongju-workshop-2026/03.jpg",
         "assets/life/activities/photos/gyeongju-workshop-2026/04.jpg",
@@ -1424,8 +1420,6 @@ window.ELSDR_LIFE_RECORDS={
       "photo": "assets/life/activities/photos/ecolandscape-20th-2025/cover.jpg",
       "photos": [
         "assets/life/activities/photos/ecolandscape-20th-2025/cover.jpg",
-        "assets/life/activities/photos/ecolandscape-20th-2025/01.jpg",
-        "assets/life/activities/photos/ecolandscape-20th-2025/02.jpg",
         "assets/life/activities/photos/ecolandscape-20th-2025/03.jpg",
         "assets/life/activities/photos/ecolandscape-20th-2025/04.jpg",
         "assets/life/activities/photos/ecolandscape-20th-2025/05.jpg",
