@@ -114,7 +114,7 @@ function careerDateKey(item){
 }
 function sortCareer(items){return items.sort((a,b)=>careerDateKey(b)-careerDateKey(a));}
 
-function template(key){if(key==='career')return {id:'career-'+crypto.randomUUID().slice(0,8),category:'career',period:'',title:'',titleKo:'',organization:'',organizationKo:'',sourceUrl:''};const base={id:'record-'+crypto.randomUUID().slice(0,8),title:'',url:''};if(key==='places')return {id:base.id,name:'',region:'',lat:0,lon:0,group:'domestic',approximate:false};if(key==='keywords')return '';if(key==='positions')return {...base,description:'',status:'open',published:''};return {...base,year:new Date().getFullYear(),authors:'',publisher:'',description:''}}
+function template(key){if(key==='career')return {id:'career-'+crypto.randomUUID().slice(0,8),category:'career',period:'',title:'',titleKo:'',organization:'',organizationKo:'',sourceUrl:''};const base={id:'record-'+crypto.randomUUID().slice(0,8),title:'',url:''};if(key==='places')return {id:base.id,name:'',address:'',region:'',lat:null,lon:null,group:'domestic',approximate:false};if(key==='keywords')return '';if(key==='positions')return {...base,description:'',status:'open',published:''};return {...base,year:new Date().getFullYear(),authors:'',publisher:'',description:''}}
 function newItem(array,key){if(key==='activities')return {id:'activity-'+crypto.randomUUID().slice(0,8),year:new Date().getFullYear(),date:'',category:'fieldwork',title:'',summary:'',photo:'',photos:[],sourceUrl:'',eventId:'',places:[]};if(key==='events')return {id:'event-'+crypto.randomUUID().slice(0,8),year:new Date().getFullYear(),category:'seminar',title:'',date:'',speaker:'',organizer:'',location:'',summary:'',photo:'',sourceUrl:'',sourceKind:''};if(key==='news')return {id:'news-'+crypto.randomUUID().slice(0,8),date:'',category:'update',title:'',summary:'',publication:'ELSDR',photo:'',sourceUrl:'',externalUrl:''};
  if(key==='alumni')return {id:'alumni-'+crypto.randomUUID().slice(0,8),nameKo:'',nameEn:'',degree:'',graduationYear:'',affiliation:'',field:'',sourceUrl:'',sourceNote:''};
  if(key==='theses')return {id:'thesis-'+crypto.randomUUID().slice(0,8),alumniId:'',title:'',author:'',nameEn:'',degree:'master',graduationYear:'',affiliation:'',doi:'',libraryUrl:'',fullTextUrl:'',sourceUrl:''};
@@ -277,7 +277,122 @@ function activityPhotosField(photos,parent){
  add.onclick=()=>{photos.push('');changed();render()};section.append(add);
  parent.append(section);
 }
-function fields(object,parent){const grid=el('div',undefined,'fields');for(const key of Object.keys(object)){const value=object[key];if(Array.isArray(value)){if(selected.id==='activities'&&key==='photos'){activityPhotosField(value,grid);continue;}const nested=el('div',undefined,'nested');collection(value,key,nested);grid.append(nested)}else if(value&&typeof value==='object'){const nested=el('section',undefined,'nested');nested.append(el('h3',labels[key]||key));fields(value,nested);grid.append(nested)}else field(object,key,grid)}parent.append(grid)}
+/* Address-first location lookup. Photon demo endpoint is used only on explicit admin search.
+   Cache per session and throttle requests; never silently publish an ambiguous match. */
+const locationSearchCache=new Map();
+let lastLocationSearch=0;
+let locationSearchBusy=false;
+function placeDisplayName(properties){
+ return [properties.name,properties.street,properties.housenumber].filter(Boolean).join(' ')||properties.city||properties.county||'검색된 위치';
+}
+function placeDisplayAddress(properties){
+ return [properties.name,properties.street,properties.housenumber,properties.city||properties.county,properties.state,properties.country].filter(Boolean).filter((x,i,arr)=>arr.indexOf(x)===i).join(', ');
+}
+function activityPlacesField(places,parent){
+ const section=el('section',undefined,'activity-places-editor');
+ const header=el('div',undefined,'group-head');
+ const heading=el('div');
+ heading.append(el('h3','지도에 표시할 장소'));
+ heading.append(el('p','주소나 장소명을 입력하고 위치 찾기를 누르세요. 숫자 좌표는 자동으로 저장됩니다.','notice'));
+ header.append(heading);
+ const add=el('button','+ 장소 추가','secondary');
+ add.type='button';add.disabled=!token;
+ add.onclick=()=>{places.push(template('places'));changed();render();};
+ header.append(add);section.append(header);
+ places.forEach((place,index)=>{
+  const card=el('div',undefined,'activity-place-card');
+  const top=el('div',undefined,'activity-place-top');
+  top.append(el('strong',String(index+1).padStart(2,'0')+' / '+(place.name||'새 장소')));
+  const remove=el('button','삭제','danger');
+  remove.type='button';remove.disabled=!token;
+  remove.onclick=()=>{if(confirm('이 지도 위치를 삭제할까요?')){places.splice(index,1);changed();render()}};
+  top.append(remove);card.append(top);
+  const inputs=el('div',undefined,'activity-place-inputs');
+  const nameWrap=el('label',undefined,'field');
+  nameWrap.append(el('span','장소 이름 / 표시할 이름'));
+  const nameInput=el('input');nameInput.type='text';nameInput.placeholder='예: 고려대학교 생명과학관 서관';
+  nameInput.value=place.name||'';nameInput.disabled=!token;
+  nameInput.oninput=()=>{place.name=nameInput.value;changed()};
+  nameWrap.append(nameInput);inputs.append(nameWrap);
+  const addressWrap=el('label',undefined,'field');
+  addressWrap.append(el('span','주소 또는 장소명으로 위치 검색'));
+  const addressInput=el('input');addressInput.type='search';
+  addressInput.placeholder='예: 서울 성북구 안암로 145, 제주 한라산';
+  addressInput.value=place.address||'';
+  addressInput.disabled=!token;
+  addressInput.oninput=()=>{
+   const next=addressInput.value;
+   if(next!==String(place.address||'')){
+    place.address=next;
+    place.lat=null;place.lon=null;
+    place.approximate=false;
+    status.textContent='주소가 변경되었습니다. 위치 찾기 버튼으로 핀을 다시 설정해 주세요.';
+    results.replaceChildren();
+    changed();
+   }
+  };
+  addressWrap.append(addressInput);inputs.append(addressWrap);card.append(inputs);
+  const actions=el('div',undefined,'activity-place-actions');
+  const search=el('button','주소로 위치 찾기','secondary');search.type='button';search.disabled=!token;
+  const status=el('span',Number.isFinite(place.lat)&&Number.isFinite(place.lon)?'지도 위치가 설정되어 있습니다.':'위치를 아직 설정하지 않았습니다.','activity-place-status');
+  const results=el('div',undefined,'activity-place-results');
+  actions.append(search,status);card.append(actions,results);
+  const credit=el('a','Search data © OpenStreetMap contributors · Photon','activity-place-credit');
+  credit.href='https://photon.komoot.io/';credit.target='_blank';credit.rel='noopener noreferrer';
+  card.append(credit);
+  const choose=(feature)=>{
+   const [lon,lat]=feature.geometry?.coordinates||[];
+   if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+   const p=feature.properties||{};
+   place.lat=lat;place.lon=lon;
+   place.approximate=['city','state','country','county','district','locality','suburb'].includes(String(p.type||'').toLowerCase());
+   place.region=[p.city||p.county||p.state,p.country].filter(Boolean).join(' · ');
+   if(!place.name)place.name=placeDisplayName(p);
+   // Keep the exact original search text for future editing.
+   place.address=addressInput.value.trim();
+   nameInput.value=place.name;
+   status.textContent='위치 설정 완료 · '+placeDisplayAddress(p)+' (저장 시 지도에 반영)';
+   results.replaceChildren();
+   changed();
+  };
+  async function findPlace(){
+   const query=addressInput.value.trim()||nameInput.value.trim();
+   if(query.length<2){status.textContent='주소나 장소명을 두 글자 이상 입력해 주세요.';return;}
+   if(locationSearchBusy){status.textContent='다른 위치를 검색 중입니다. 완료 후 다시 시도해 주세요.';return;}
+   locationSearchBusy=true;search.disabled=true;status.textContent='위치를 검색하고 있습니다…';results.replaceChildren();
+   try{
+    let features=locationSearchCache.get(query);
+    if(!features){
+     const wait=Math.max(0,1100-(Date.now()-lastLocationSearch));
+     if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+     lastLocationSearch=Date.now();
+     const url='https://photon.komoot.io/api/?q='+encodeURIComponent(query)+'&limit=5&lang=ko';
+     const response=await fetch(url,{headers:{Accept:'application/json'},referrerPolicy:'origin'});
+     if(!response.ok)throw Error('주소 검색 서비스에 연결하지 못했습니다.');
+     const data=await response.json();
+     features=Array.isArray(data.features)?data.features.filter(f=>Array.isArray(f.geometry?.coordinates)&&f.geometry.coordinates.length>=2):[];
+     locationSearchCache.set(query,features);
+    }
+    if(!features.length){status.textContent='검색 결과가 없습니다. 시·군·구 또는 정확한 도로명주소를 포함해 다시 검색해 주세요.';return;}
+    status.textContent='아래에서 실제 방문한 장소를 선택해 주세요.';
+    features.forEach((feature,i)=>{
+     const entry=el('button',String(i+1)+'. '+placeDisplayAddress(feature.properties||{}),'activity-place-result');
+     entry.type='button';
+     entry.addEventListener('click',()=>choose(feature));
+     results.append(entry);
+    });
+   }catch(error){
+    status.textContent='위치를 불러오지 못했습니다. 잠시 후 재검색하거나 다른 주소로 시도해 주세요.';
+   }finally{locationSearchBusy=false;search.disabled=!token;}
+  }
+  search.onclick=findPlace;
+  addressInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();findPlace();}});
+  section.append(card);
+ });
+ if(!places.length)section.append(el('p','표시할 장소가 없습니다. 필요할 때 장소를 추가해 주세요.','empty'));
+ parent.append(section);
+}
+function fields(object,parent){const grid=el('div',undefined,'fields');for(const key of Object.keys(object)){const value=object[key];if(Array.isArray(value)){if(selected.id==='activities'&&key==='photos'){activityPhotosField(value,grid);continue;}if(selected.id==='activities'&&key==='places'){activityPlacesField(value,grid);continue;}const nested=el('div',undefined,'nested');collection(value,key,nested);grid.append(nested)}else if(value&&typeof value==='object'){const nested=el('section',undefined,'nested');nested.append(el('h3',labels[key]||key));fields(value,nested);grid.append(nested)}else field(object,key,grid)}parent.append(grid)}
 
 function renderProfessorEditor(editor){
  const p=current.data.professor;
@@ -299,7 +414,7 @@ function renderProfessorEditor(editor){
 
 function render(){const editor=$('editor');editor.replaceChildren();editor.classList.toggle('research-cms',selected.id==='research');if(selected.id==='professor'){renderProfessorEditor(editor);$('count').textContent='';controls();return}if(selected.id==='career'){collection(current.data.career,'career',editor);$('count').textContent=current.data.career.length+'개 항목';controls();return}if(selected.id==='books'){if(!Array.isArray(current.data.books))current.data.books=[];collection(current.data.books,'books',editor);const link=el('a','공개 Books 페이지 보기 ↗','text-link');link.href='../#/people/professor/books';link.target='_blank';link.rel='noopener';editor.append(link);$('count').textContent=current.data.books.length+'권';controls();return}if(selected.id==='activities'){
  if(!Array.isArray(current.data.activities))current.data.activities=[];
- editor.append(el('p','원본 Field trip / Gallery에서 확인된 활동을 관리합니다. 요약을 비우면 공개 상세 페이지에도 표시되지 않습니다. 대표 사진은 목록과 상세에, 추가 사진은 상세 갤러리에 표시됩니다. 장소 정보(places)는 지도 위치와 연결되므로 확인된 지점만 입력해 주세요.','notice'));
+ editor.append(el('p','원본 Field trip / Gallery에서 확인된 활동을 관리합니다. 요약을 비우면 공개 상세 페이지에도 표시되지 않습니다. 대표 사진은 목록과 상세에, 추가 사진은 상세 갤러리에 표시됩니다. 지도 위치는 장소명·주소를 입력하고 ‘주소로 위치 찾기’에서 실제 지점을 선택하면 자동으로 연결됩니다.','notice'));
  collection(current.data.activities,'activities',editor);
  const link=el('a','공개 Activities 페이지 보기 ↗','text-link');link.href='../#/life/activities';link.target='_blank';link.rel='noopener';editor.append(link);
  $('count').textContent=current.data.activities.length+'건';controls();return;
