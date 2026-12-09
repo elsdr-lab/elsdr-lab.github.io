@@ -107,3 +107,16 @@ main{margin-left:260px}
 #editor .activity-media-extras .activity-photo-strip{margin-bottom:5px}
 #editor .activity-media-extras .activity-media-dropzone{min-height:77px}
 @media(max-width:680px){#editor .activity-media-editor{padding:16px}#editor .activity-media-featured-row{grid-template-columns:95px minmax(0,1fr);gap:10px}#editor .activity-media-cover{height:100px;width:95px}}
+
+/* Single Activity upload surface + cover selection from already uploaded photos. */
+#editor .activity-media-unified .activity-media-gallery{padding-top:0}
+#editor .activity-media-unified .activity-photo-strip{margin-bottom:13px;padding-top:7px}
+#editor .activity-photo-selectable{position:relative;width:162px;flex:0 0 162px;height:122px}
+#editor .activity-photo-choose{display:block;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer;overflow:hidden}
+#editor .activity-photo-choose img{display:block;width:100%;height:100%;object-fit:cover}
+#editor .activity-photo-selectable.is-featured{outline:3px solid #426a4f;outline-offset:-3px}
+#editor .activity-photo-featured-badge{position:absolute;bottom:0;left:0;background:#315740;color:white;font-size:10px;font-weight:600;letter-spacing:.2px;padding:5px 9px;pointer-events:none}
+#editor .activity-photo-selectable .activity-photo-remove{z-index:3}
+#editor .activity-media-unified .activity-media-single-upload{min-height:92px}
+#editor .activity-media-empty{font-size:12px;color:#708573;margin:2px 0 14px}
+@media(max-width:650px){#editor .activity-photo-selectable{width:135px;flex-basis:135px;height:103px}}
