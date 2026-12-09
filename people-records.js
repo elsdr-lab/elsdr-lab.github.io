@@ -374,7 +374,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-1.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 1
     },
     {
       "id": "researcher-2",
@@ -388,63 +389,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-2.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
-    },
-    {
-      "id": "researcher-3",
-      "nameEn": "Lee, Jeoung Eun",
-      "nameKo": "이정은",
-      "academicStatus": "M.S. Student",
-      "group": "ms",
-      "interests": "사회·생태시스템 내 상호작용의 이해와 모델링을 통한 지속가능성 및 회복탄력성 향상",
-      "email": "jeongeun01@korea.ac.kr",
-      "initials": "LJ",
-      "photo": "assets/people/researchers/researcher-3.png",
-      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
-      "entryYear": "",
-      "entrySemester": ""
-    },
-    {
-      "id": "researcher-4",
-      "nameEn": "Jo, Hwiri",
-      "nameKo": "조휘리",
-      "academicStatus": "M.S. Student",
-      "group": "ms",
-      "interests": "기후변화에 따른 도시 폭염 문제, 자연기반해법과 그린인프라",
-      "email": "ejk7712@korea.ac.kr",
-      "initials": "JH",
-      "photo": "assets/people/researchers/researcher-4.jpg",
-      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
-      "entryYear": "",
-      "entrySemester": ""
-    },
-    {
-      "id": "researcher-5",
-      "nameEn": "Ahn, In Suk",
-      "nameKo": "",
-      "academicStatus": "Ph.D. Candidate",
-      "group": "phd",
-      "interests": "정원 디자인",
-      "email": "flower7117@naver.com",
-      "initials": "AI",
-      "photo": "assets/people/researchers/researcher-5.png",
-      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
-      "entryYear": "",
-      "entrySemester": ""
-    },
-    {
-      "id": "researcher-6",
-      "nameEn": "Song, Kyu Sung",
-      "nameKo": "",
-      "academicStatus": "Ph.D. Candidate",
-      "group": "phd",
-      "interests": "도시 취약계층을 위한 그린인프라의 미세먼지 저감과 식물 관리를 위한 IoT 기술",
-      "email": "sangury1@korea.ac.kr",
-      "initials": "SK",
-      "photo": "assets/people/researchers/researcher-6.png",
-      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
-      "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 2
     },
     {
       "id": "researcher-7",
@@ -458,7 +404,68 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-7.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 3
+    },
+    {
+      "id": "researcher-3",
+      "nameEn": "Lee, Jeoung Eun",
+      "nameKo": "이정은",
+      "academicStatus": "M.S. Student",
+      "group": "ms",
+      "interests": "사회·생태시스템 내 상호작용의 이해와 모델링을 통한 지속가능성 및 회복탄력성 향상",
+      "email": "jeongeun01@korea.ac.kr",
+      "initials": "LJ",
+      "photo": "assets/people/researchers/researcher-3.png",
+      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
+      "entryYear": "",
+      "entrySemester": "",
+      "manualOrder": 4
+    },
+    {
+      "id": "researcher-4",
+      "nameEn": "Jo, Hwiri",
+      "nameKo": "조휘리",
+      "academicStatus": "M.S. Student",
+      "group": "ms",
+      "interests": "기후변화에 따른 도시 폭염 문제, 자연기반해법과 그린인프라",
+      "email": "ejk7712@korea.ac.kr",
+      "initials": "JH",
+      "photo": "assets/people/researchers/researcher-4.jpg",
+      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
+      "entryYear": "",
+      "entrySemester": "",
+      "manualOrder": 5
+    },
+    {
+      "id": "researcher-5",
+      "nameEn": "Ahn, In Suk",
+      "nameKo": "",
+      "academicStatus": "Ph.D. Candidate",
+      "group": "phd",
+      "interests": "정원 디자인",
+      "email": "flower7117@naver.com",
+      "initials": "AI",
+      "photo": "assets/people/researchers/researcher-5.png",
+      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
+      "entryYear": "",
+      "entrySemester": "",
+      "manualOrder": 6
+    },
+    {
+      "id": "researcher-6",
+      "nameEn": "Song, Kyu Sung",
+      "nameKo": "",
+      "academicStatus": "Ph.D. Candidate",
+      "group": "phd",
+      "interests": "도시 취약계층을 위한 그린인프라의 미세먼지 저감과 식물 관리를 위한 IoT 기술",
+      "email": "sangury1@korea.ac.kr",
+      "initials": "SK",
+      "photo": "assets/people/researchers/researcher-6.png",
+      "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
+      "entryYear": "",
+      "entrySemester": "",
+      "manualOrder": 7
     },
     {
       "id": "researcher-8",
@@ -472,7 +479,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-8.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 8
     },
     {
       "id": "researcher-9",
@@ -486,7 +494,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-9.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 9
     },
     {
       "id": "researcher-10",
@@ -500,7 +509,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-10.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 10
     },
     {
       "id": "researcher-11",
@@ -514,7 +524,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-11.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 11
     },
     {
       "id": "researcher-12",
@@ -528,7 +539,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 12
     },
     {
       "id": "researcher-13",
@@ -542,7 +554,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 13
     },
     {
       "id": "researcher-14",
@@ -556,7 +569,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-14.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 14
     },
     {
       "id": "researcher-15",
@@ -570,7 +584,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-15.jpg",
       "verification": "기존 Staff 페이지의 공개 자료 기준. 현재 소속·신분 확인 필요",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 15
     },
     {
       "id": "researcher-intern-kim-hun-po",
@@ -584,7 +599,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-intern-kim-hun-po.jpg",
       "verification": "기존 ELSDR Staff 페이지(2026-11-11 확인) 기준",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 16
     },
     {
       "id": "researcher-intern-kim-cheon-ju",
@@ -598,7 +614,8 @@ window.ELSDR_PEOPLE_RECORDS={
       "photo": "assets/people/researchers/researcher-intern-kim-cheon-ju.png",
       "verification": "기존 ELSDR Staff 페이지(2026-11-11 확인) 기준",
       "entryYear": "",
-      "entrySemester": ""
+      "entrySemester": "",
+      "manualOrder": 17
     }
   ],
   "alumni": [
