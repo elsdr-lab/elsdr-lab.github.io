@@ -140,23 +140,76 @@ function careerDateKey(item){
 }
 function sortCareer(items){return items.sort((a,b)=>careerDateKey(b)-careerDateKey(a));}
 
-function careerCollection(category,label,labelKo){
- const entries=sortCareer((data.career||[]).filter(entry=>entry.category===category));
+const careerState={page:1,size:5};
+const careerGroups=[
+ ["education","Education","학력"],
+ ["career","Major Career & Appointments","주요 경력 및 재직"],
+ ["society","Academic Societies & Professional Associations","학회 및 전문단체 활동"],
+ ["advisory","Public Committees & Policy Advisory","공공위원회 및 정책 자문"],
+ ["professional","Professional Activities","전문 활동"],
+ ["awards","Honors & Academic Achievements","수상 및 학술 성과"]
+];
+function careerCollection(category,label,labelKo,entries){
  if(!entries.length)return "";
- return '<section class="pp-v2-collection"><div class="pp-v2-category-head"><h3><span class="lang-en">'+E(label)+'</span><span class="lang-ko">'+E(labelKo||label)+'</span></h3></div>' +
-   '<div class="pp-v2-timeline">'+entries.map(item=>
-     '<div class="pp-v2-career-row"><time>'+E(item.period||item.year||"")+'</time><div>'+
-     '<strong class="lang-en">'+E(item.title)+'</strong><strong class="lang-ko">'+E(item.titleKo||item.title)+'</strong>'+
-     '<p class="lang-en">'+E(item.organization||"")+'</p><p class="lang-ko">'+E(item.organizationKo||item.organization||"")+'</p></div></div>').join("")+'</div></section>';
+ return '<section class="pp-v2-collection"><div class="pp-v2-category-head"><h3><span class="lang-en">'+E(label)+'</span><span class="lang-ko">'+E(labelKo||label)+'</span></h3></div>'+
+  '<div class="pp-v2-timeline">'+entries.map(item=>
+   '<div class="pp-v2-career-row"><time>'+E(item.period||item.year||"")+'</time><div>'+
+   '<strong class="lang-en">'+E(item.title)+'</strong><strong class="lang-ko">'+E(item.titleKo||item.title)+'</strong>'+
+   '<p class="lang-en">'+E(item.organization||"")+'</p><p class="lang-ko">'+E(item.organizationKo||item.organization||"")+'</p></div></div>').join("")+'</div></section>';
 }
 function renderCareer(){
- const groups=[["education","Education","학력"],["career","Major Career & Appointments","주요 경력 및 재직"],["society","Academic Societies & Professional Associations","학회 및 전문단체 활동"],["advisory","Public Committees & Policy Advisory","공공위원회 및 정책 자문"],["professional","Professional Activities","전문 활동"],["awards","Honors & Academic Achievements","수상 및 학술 성과"]];
- let index=0;
- $("#pp-v2-career-collections").innerHTML=groups.map(([category,label,labelKo])=>{
-  if(!(data.career||[]).some(item=>item.category===category))return "";
-  return careerCollection(category,label,labelKo);
- }).join("")||empty("등록 자료 없음");
+ // Keep category order and newest-first order within each category, while limiting
+ // the total number of entries on screen (not five per individual category).
+ const ordered=careerGroups.flatMap(([category,label,labelKo])=>
+  sortCareer((data.career||[]).filter(item=>item.category===category))
+   .map(item=>({category,label,labelKo,item})));
+ const total=ordered.length;
+ const pages=Math.max(1,Math.ceil(total/careerState.size));
+ careerState.page=Math.max(1,Math.min(careerState.page,pages));
+ const start=(careerState.page-1)*careerState.size;
+ const current=ordered.slice(start,start+careerState.size);
+ const displayGroups=careerGroups.map(([category,label,labelKo])=>
+  careerCollection(category,label,labelKo,current.filter(entry=>entry.category===category).map(entry=>entry.item))
+ ).filter(Boolean);
+ const collection=$("#pp-v2-career-collections");
+ collection.innerHTML=displayGroups.join("")||empty("등록 자료 없음");
+ const existing=$("#pp-v2-career-controls");
+ if(existing)existing.remove();
+ if(!total)return;
+ const controls=document.createElement("div");
+ controls.id="pp-v2-career-controls";
+ controls.className="pp-v2-career-controls";
+ controls.innerHTML='<div class="pp-v2-career-toolbar"><span class="pp-v2-career-total">총 '+total+'건 · '+(start+1)+'–'+(start+current.length)+'건 표시</span>'+
+  '<label>페이지당 <select data-career-size aria-label="경력 페이지당 표시 건수">'+
+  [5,10,15].map(n=>'<option value="'+n+'"'+(careerState.size===n?' selected':'')+'>'+n+'개</option>').join("")+
+  '</select></label></div>';
+ if(pages>1){
+  const pageList=Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-careerState.page)<=2);
+  const buttons=[];
+  buttons.push('<button type="button" data-career-page="'+(careerState.page-1)+'" '+(careerState.page===1?'disabled':'')+'>이전</button>');
+  let previous=0;
+  for(const n of pageList){
+   if(previous&&n-previous>1)buttons.push('<span class="pp-v2-career-ellipsis" aria-hidden="true">…</span>');
+   buttons.push('<button type="button" data-career-page="'+n+'"'+(n===careerState.page?' class="is-current" aria-current="page"':'')+' aria-label="'+n+'페이지">'+n+'</button>');
+   previous=n;
+  }
+  buttons.push('<button type="button" data-career-page="'+(careerState.page+1)+'" '+(careerState.page===pages?'disabled':'')+'>다음</button>');
+  controls.insertAdjacentHTML("beforeend",'<nav class="pp-v2-career-pagination" aria-label="경력 페이지 이동">'+buttons.join("")+'</nav>');
+ }
+ collection.after(controls);
 }
+$("#people-professor-career").addEventListener("change",event=>{
+ if(!event.target.matches("[data-career-size]"))return;
+ careerState.size=[5,10,15].includes(Number(event.target.value))?Number(event.target.value):5;
+ careerState.page=1;renderCareer();
+});
+$("#people-professor-career").addEventListener("click",event=>{
+ const button=event.target.closest("[data-career-page]");
+ if(!button||button.disabled)return;
+ careerState.page=Number(button.dataset.careerPage)||1;
+ renderCareer();
+ $("#people-professor-career .pp-section-heading")?.scrollIntoView({block:"start",behavior:"instant"});
+});
 const writingState={columns:{page:1,size:10},essays:{page:1,size:10}};
 function writingList(records,title,key){
  if(!records?.length)return empty(title+" 등록 예정","제목 · 매체명 · 발행일 · 원문 링크를 입력할 수 있습니다.");
