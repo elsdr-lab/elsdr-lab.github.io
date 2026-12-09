@@ -254,27 +254,48 @@ function photoField(object,key,parent){
 }
 
 function activityPhotosField(photos,parent){
- const section=el('section',undefined,'nested');
+ const section=el('section',undefined,'nested activity-photo-gallery');
  section.append(el('h3','추가 활동 사진'));
- const info=el('p','사진을 여러 장 등록할 수 있습니다. 업로드 후 반드시 상단의 변경 내용 저장을 눌러주세요.','notice');
- section.append(info);
+ const strip=el('div',undefined,'activity-photo-strip');
+ strip.setAttribute('aria-label','등록된 활동 사진');
  photos.forEach((url,index)=>{
-  const wrap=el('div',undefined,'field photo-file-field');
-  const preview=el('img');preview.alt='활동 사진 '+(index+1);preview.loading='lazy';
-  let previewUrl='';try{if(url){const address=new URL(url,location.origin+'/');if(['http:','https:'].includes(address.protocol))previewUrl=photoPreviews.get(url)||address.href}}catch{}
-  if(previewUrl){preview.src=previewUrl;preview.style.maxWidth='190px';preview.style.maxHeight='160px';wrap.append(preview)}
-  const label=el('span','사진 '+(index+1));wrap.append(label);
-  const input=el('input');input.type='text';input.value=url||'';input.placeholder='이미지 주소 또는 업로드';input.onchange=()=>{photos[index]=input.value.trim();changed()};wrap.append(input);
-  const upload=el('input');upload.type='file';upload.accept='image/png,image/jpeg,image/webp';upload.disabled=!token;
-  const object={photo:url};
-  upload.onchange=()=>uploadImage(upload.files[0],object,'photo',upload,()=>{photos[index]=object.photo;changed();render()});
-  wrap.append(upload);
-  const remove=el('button','사진 삭제','secondary');remove.disabled=!token;
-  remove.onclick=()=>{photos.splice(index,1);changed();render()};wrap.append(remove);
-  section.append(wrap);
+  // Older empty placeholders are omitted from the gallery; only real images get thumbnails.
+  if(!url)return;
+  const tile=el('div',undefined,'activity-photo-tile');
+  const preview=el('img');
+  preview.alt='등록된 활동 사진 '+(index+1);
+  preview.loading='lazy';
+  try{
+   const address=new URL(url,location.origin+'/');
+   if(['http:','https:'].includes(address.protocol))preview.src=photoPreviews.get(url)||address.href;
+  }catch{}
+  tile.append(preview);
+  const remove=el('button','×','activity-photo-remove');
+  remove.type='button';remove.title='이 사진 삭제';
+  remove.setAttribute('aria-label','활동 사진 '+(index+1)+' 삭제');
+  remove.disabled=!token;
+  remove.onclick=()=>{
+   photos.splice(index,1);
+   changed();render();
+  };
+  tile.append(remove);strip.append(tile);
  });
- const add=el('button','+ 사진 추가','secondary');add.disabled=!token;
- add.onclick=()=>{photos.push('');changed();render()};section.append(add);
+ section.append(strip);
+ const footer=el('div',undefined,'activity-photo-add');
+ const label=el('label',undefined,'activity-photo-add-label');
+ const upload=el('input');upload.type='file';upload.accept='image/png,image/jpeg,image/webp';
+ upload.disabled=!token;
+ const buttonText=el('span','+ 사진 추가');
+ label.append(buttonText,upload);footer.append(label);
+ upload.onchange=async()=>{
+  const file=upload.files?.[0];if(!file)return;
+  const record={photo:''};
+  await uploadImage(file,record,'photo',upload,()=>{
+   photos.push(record.photo);
+   changed();render();
+  });
+ };
+ section.append(footer);
  parent.append(section);
 }
 /* Address-first location lookup. Photon demo endpoint is used only on explicit admin search.
