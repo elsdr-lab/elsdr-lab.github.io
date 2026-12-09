@@ -818,3 +818,22 @@ body:not(.ko) .pp-page .pp-prof-biography .lang-ko{display:none}
  .pp-page #people-professor-books #pp-v2-columns .pp-v2-writing-row:nth-last-child(-n+2){border-bottom:1px solid #cbd7ca}
 }
 @media(max-width:800px){.pp-page #people-professor-books #pp-v2-columns .pp-v2-writings-list{display:block}}
+
+
+/* Professor / Career & Activities: compact editorial chronology. */
+.pp-page #people-professor-career.pp-v2-section{min-height:0;padding-top:0;padding-bottom:24px}
+.pp-page #people-professor-career .pp-section-heading{padding-top:0;padding-bottom:13px;margin-top:0;margin-bottom:14px}
+.pp-page #people-professor-career #pp-v2-career-collections{margin-top:0}
+.pp-page #people-professor-career .pp-v2-collection{margin:0 0 22px}
+.pp-page #people-professor-career .pp-v2-category-head,
+.pp-page #people-professor-career .pp-v2-category-head:first-child{margin:0 0 7px;padding:0 0 8px;gap:0}
+.pp-page #people-professor-career .pp-v2-category-head h3{font-size:clamp(18px,2vw,23px);letter-spacing:-.5px;line-height:1.4}
+.pp-page #people-professor-career .pp-v2-career-row{grid-template-columns:145px minmax(0,1fr);gap:16px;padding:9px 5px;align-items:start}
+.pp-page #people-professor-career .pp-v2-career-row time{font-size:12px;line-height:1.5}
+.pp-page #people-professor-career .pp-v2-career-row strong{font-size:14px;line-height:1.5;display:block;font-weight:500}
+.pp-page #people-professor-career .pp-v2-career-row p{margin:2px 0 0;font-size:12px;line-height:1.5}
+@media(max-width:640px){
+ .pp-page #people-professor-career .pp-v2-collection{margin-bottom:19px}
+ .pp-page #people-professor-career .pp-v2-career-row{grid-template-columns:95px minmax(0,1fr);gap:10px;padding:8px 3px}
+ .pp-page #people-professor-career .pp-v2-career-row strong{font-size:13px}
+}
