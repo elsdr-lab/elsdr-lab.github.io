@@ -18,9 +18,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/153",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/climate-simulation-2026.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/153"
+      "photoSourceUrl": ""
     },
     {
       "id": "hld-lecture-2025",
@@ -32,9 +32,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/146",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/hld-lecture-2025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/146"
+      "photoSourceUrl": ""
     },
     {
       "id": "systems-dynamics-conference-2025",
@@ -46,9 +46,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/140",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/systems-dynamics-conference-2025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/140"
+      "photoSourceUrl": ""
     },
     {
       "id": "applied-ecology-conference-2025",
@@ -60,9 +60,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/139",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/applied-ecology-conference-2025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/139"
+      "photoSourceUrl": ""
     },
     {
       "id": "landscape-conference-2025",
@@ -74,9 +74,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/134",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/landscape-conference-2025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/134"
+      "photoSourceUrl": ""
     },
     {
       "id": "systems-dynamics-seminar-2025",
@@ -88,9 +88,9 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/137",
+      "sourceUrl": "",
       "photo": "assets/life/events/photos/systems-dynamics-seminar-2025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/137"
+      "photoSourceUrl": ""
     },
     {
       "id": "science-to-society-2024",
@@ -102,7 +102,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/36",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -115,7 +115,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/105",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -128,7 +128,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667823",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -141,7 +141,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667746",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -154,7 +154,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667739",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -167,7 +167,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667736",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -180,7 +180,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667734",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -193,7 +193,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667730",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -206,7 +206,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33/?bmode=view&idx=7667716",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -219,7 +219,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/33",
+      "sourceUrl": "",
       "photo": ""
     },
     {
@@ -232,10 +232,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/160",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2026-001.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/160"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2026-002",
@@ -247,10 +247,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/158",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2026-002.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/158"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2026-003",
@@ -262,7 +262,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/36",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": ""
     },
@@ -276,10 +276,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/154",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2026-004.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/154"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-005",
@@ -291,10 +291,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/144",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-005.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/144"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-006",
@@ -306,10 +306,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/145",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-006.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/145"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-007",
@@ -321,10 +321,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/143",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-007.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/143"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-008",
@@ -336,7 +336,7 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/36",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": ""
     },
@@ -350,10 +350,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/136",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-009.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/136"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-010",
@@ -365,10 +365,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/133",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-010.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/133"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-011",
@@ -380,10 +380,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/132",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-011.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/132"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-012",
@@ -395,10 +395,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/130",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-012.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/130"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2025-013",
@@ -410,10 +410,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/129",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2025-013.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/129"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2024-014",
@@ -425,10 +425,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/125",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2024-014.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/125"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2024-015",
@@ -440,10 +440,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/122",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2024-015.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/122"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2024-016",
@@ -455,10 +455,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/121",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2024-016.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/121"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2024-017",
@@ -470,10 +470,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/115",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2024-017.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/115"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2024-018",
@@ -485,10 +485,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/113",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2024-018.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/113"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-019",
@@ -500,10 +500,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/109",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-019.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/109"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-020",
@@ -515,10 +515,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/108",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-020.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/108"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-021",
@@ -530,10 +530,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/107",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-021.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/107"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-022",
@@ -545,10 +545,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/105",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-022.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/105"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-023",
@@ -560,10 +560,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/102",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-023.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/102"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-024",
@@ -575,10 +575,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/103",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-024.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/103"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2023-025",
@@ -590,10 +590,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/104",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2023-025.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/104"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-026",
@@ -605,10 +605,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/98",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-026.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/98"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-027",
@@ -620,10 +620,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/96",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-027.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/96"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-028",
@@ -635,10 +635,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/95",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-028.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/95"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-029",
@@ -650,10 +650,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/91",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-029.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/91"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-030",
@@ -665,10 +665,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/94",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-030.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/94"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-031",
@@ -680,10 +680,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/93",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-031.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/93"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2022-032",
@@ -695,10 +695,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/92",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2022-032.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/92"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2021-033",
@@ -710,10 +710,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/87",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2021-033.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/87"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2021-034",
@@ -725,10 +725,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/62",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2021-034.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/62"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2021-035",
@@ -740,10 +740,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/86",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2021-035.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/86"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2020-036",
@@ -755,10 +755,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/81",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2020-036.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/81"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2019-037",
@@ -770,10 +770,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/71",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2019-037.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/71"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2019-038",
@@ -785,10 +785,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/76",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2019-038.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/76"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2019-039",
@@ -800,10 +800,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/77",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2019-039.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/77"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-040",
@@ -815,10 +815,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/75",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-040.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/75"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-041",
@@ -830,10 +830,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/74",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-041.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/74"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-042",
@@ -845,10 +845,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/73",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-042.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/73"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-043",
@@ -860,10 +860,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/72",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-043.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/72"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-044",
@@ -875,10 +875,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/67",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-044.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/67"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2018-045",
@@ -890,10 +890,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/68",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2018-045.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/68"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2017-046",
@@ -905,10 +905,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/65",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2017-046.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/65"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2017-047",
@@ -920,10 +920,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/66",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2017-047.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/66"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2017-048",
@@ -935,10 +935,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/64",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2017-048.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/64"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-2017-049",
@@ -950,10 +950,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/63",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-2017-049.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/63"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2025-001",
@@ -965,10 +965,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/135",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2025-001.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/135"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2024-002",
@@ -980,10 +980,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/127",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2024-002.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/127"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2024-003",
@@ -995,10 +995,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/123",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2024-003.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/123"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2024-004",
@@ -1010,10 +1010,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/117",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2024-004.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/117"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2024-005",
@@ -1025,10 +1025,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/114",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2024-005.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/114"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2023-006",
@@ -1040,10 +1040,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/100",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2023-006.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/100"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2022-007",
@@ -1055,10 +1055,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/90",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2022-007.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/90"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2021-008",
@@ -1070,10 +1070,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/89",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2021-008.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/89"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2021-009",
@@ -1085,10 +1085,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/82",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2021-009.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/82"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2019-010",
@@ -1100,10 +1100,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/78",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2019-010.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/78"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2019-011",
@@ -1115,10 +1115,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/79",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2019-011.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/79"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2018-012",
@@ -1130,10 +1130,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/69",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2018-012.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/69"
+      "photoSourceUrl": ""
     },
     {
       "id": "archive-restored-2018-013",
@@ -1145,10 +1145,10 @@ window.ELSDR_LIFE_RECORDS={
       "organizer": "",
       "location": "",
       "summary": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/70",
+      "sourceUrl": "",
       "sourceKind": "archive-list",
       "photo": "assets/life/events/photos/archive-restored-2018-013.jpg",
-      "photoSourceUrl": "https://edesign.korea.ac.kr/70"
+      "photoSourceUrl": ""
     }
   ],
   "activities": [
@@ -1160,7 +1160,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "fieldwork",
       "summary": "",
       "photo": "assets/life/activities/photos/portland-seattle-2025/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/131",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1195,7 +1195,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/portland-seattle-2025/10.jpg",
         "assets/life/activities/photos/portland-seattle-2025/11.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/131"
+      "photoSourceUrl": ""
     },
     {
       "id": "greenboat-2025",
@@ -1205,7 +1205,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "exchange",
       "summary": "",
       "photo": "assets/life/activities/photos/greenboat-2025/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/128",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
       "photos": [
@@ -1214,7 +1214,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/greenboat-2025/04.jpg",
         "assets/life/activities/photos/greenboat-2025/05.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/128"
+      "photoSourceUrl": ""
     },
     {
       "id": "yangyang-workshop-2024",
@@ -1224,7 +1224,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "workshop",
       "summary": "강원도 양양 지역 연구실 워크숍 기록입니다.",
       "photo": "assets/life/activities/photos/yangyang-workshop-2024/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/126",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1243,7 +1243,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/yangyang-workshop-2024/04.jpg",
         "assets/life/activities/photos/yangyang-workshop-2024/05.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/126"
+      "photoSourceUrl": ""
     },
     {
       "id": "seoulforest-trip-2024",
@@ -1253,7 +1253,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "fieldwork",
       "summary": "",
       "photo": "assets/life/activities/photos/seoulforest-trip-2024/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/124",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1273,7 +1273,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/seoulforest-trip-2024/05.jpg",
         "assets/life/activities/photos/seoulforest-trip-2024/06.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/124"
+      "photoSourceUrl": ""
     },
     {
       "id": "norman-foster-2024",
@@ -1283,7 +1283,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "exchange",
       "summary": "",
       "photo": "assets/life/activities/photos/norman-foster-2024/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/120",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
       "photos": [
@@ -1297,7 +1297,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/norman-foster-2024/08.jpg",
         "assets/life/activities/photos/norman-foster-2024/09.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/120"
+      "photoSourceUrl": ""
     },
     {
       "id": "goyang-flowers-2024",
@@ -1307,7 +1307,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "exchange",
       "summary": "",
       "photo": "assets/life/activities/photos/goyang-flowers-2024/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/116",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
       "photos": [
@@ -1316,7 +1316,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/goyang-flowers-2024/04.jpg",
         "assets/life/activities/photos/goyang-flowers-2024/05.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/116"
+      "photoSourceUrl": ""
     },
     {
       "id": "siheung-valley-2023",
@@ -1326,7 +1326,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "fieldwork",
       "summary": "",
       "photo": "assets/life/activities/photos/siheung-valley-2023/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/111",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
       "photos": [
@@ -1335,7 +1335,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/siheung-valley-2023/04.jpg",
         "assets/life/activities/photos/siheung-valley-2023/05.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/111"
+      "photoSourceUrl": ""
     },
     {
       "id": "sejong-arboretum-2023",
@@ -1345,7 +1345,7 @@ window.ELSDR_LIFE_RECORDS={
       "category": "fieldwork",
       "summary": "",
       "photo": "assets/life/activities/photos/sejong-arboretum-2023/cover.jpg",
-      "sourceUrl": "https://edesign.korea.ac.kr/106",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
       "photos": [
@@ -1356,7 +1356,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/sejong-arboretum-2023/06.jpg",
         "assets/life/activities/photos/sejong-arboretum-2023/07.jpg"
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/106"
+      "photoSourceUrl": ""
     },
     {
       "id": "climate-workshop-2026",
@@ -1395,7 +1395,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/gyeongju-workshop-2026/10.jpg",
         "assets/life/activities/photos/gyeongju-workshop-2026/11.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/152",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1408,7 +1408,7 @@ window.ELSDR_LIFE_RECORDS={
           "approximate": true
         }
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/152"
+      "photoSourceUrl": ""
     },
     {
       "id": "ecolandscape-20th-2025",
@@ -1430,10 +1430,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/ecolandscape-20th-2025/10.jpg",
         "assets/life/activities/photos/ecolandscape-20th-2025/11.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/149",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/149"
+      "photoSourceUrl": ""
     },
     {
       "id": "yellow-sea-symposium-2025",
@@ -1456,10 +1456,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/yellow-sea-symposium-2025/10.jpg",
         "assets/life/activities/photos/yellow-sea-symposium-2025/11.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/147",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/147"
+      "photoSourceUrl": ""
     },
     {
       "id": "water-resilience-workshop-2025",
@@ -1475,10 +1475,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/water-resilience-workshop-2025/03.jpg",
         "assets/life/activities/photos/water-resilience-workshop-2025/04.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/148",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/148"
+      "photoSourceUrl": ""
     },
     {
       "id": "singapore-2025",
@@ -1500,7 +1500,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/singapore-2025/10.jpg",
         "assets/life/activities/photos/singapore-2025/11.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/150",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1513,7 +1513,7 @@ window.ELSDR_LIFE_RECORDS={
           "approximate": true
         }
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/150"
+      "photoSourceUrl": ""
     },
     {
       "id": "landscape-artists-exhibition-2025",
@@ -1534,10 +1534,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/landscape-artists-exhibition-2025/09.jpg",
         "assets/life/activities/photos/landscape-artists-exhibition-2025/10.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/138",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/138"
+      "photoSourceUrl": ""
     },
     {
       "id": "ku-landscape-alumni-2024",
@@ -1555,10 +1555,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/ku-landscape-alumni-2024/06.jpg",
         "assets/life/activities/photos/ku-landscape-alumni-2024/07.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/118",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/118"
+      "photoSourceUrl": ""
     },
     {
       "id": "lee-kyungjun-exhibition",
@@ -1575,10 +1575,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/lee-kyungjun-exhibition/05.jpg",
         "assets/life/activities/photos/lee-kyungjun-exhibition/06.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/112",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/112"
+      "photoSourceUrl": ""
     },
     {
       "id": "discover-neom",
@@ -1594,10 +1594,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/discover-neom/04.jpg",
         "assets/life/activities/photos/discover-neom/05.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/110",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/110"
+      "photoSourceUrl": ""
     },
     {
       "id": "seoulforest-2023",
@@ -1613,7 +1613,7 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/seoulforest-2023/03.jpg",
         "assets/life/activities/photos/seoulforest-2023/05.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/99",
+      "sourceUrl": "",
       "eventId": "",
       "places": [
         {
@@ -1626,7 +1626,7 @@ window.ELSDR_LIFE_RECORDS={
           "approximate": true
         }
       ],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/99"
+      "photoSourceUrl": ""
     },
     {
       "id": "marine-assessment-workshop-2022",
@@ -1644,10 +1644,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/marine-assessment-workshop-2022/06.jpg",
         "assets/life/activities/photos/marine-assessment-workshop-2022/07.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/91",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/91"
+      "photoSourceUrl": ""
     },
     {
       "id": "green-infrastructure-workshop-2022",
@@ -1668,10 +1668,10 @@ window.ELSDR_LIFE_RECORDS={
         "assets/life/activities/photos/green-infrastructure-workshop-2022/08.jpg",
         "assets/life/activities/photos/green-infrastructure-workshop-2022/09.jpg"
       ],
-      "sourceUrl": "https://edesign.korea.ac.kr/93",
+      "sourceUrl": "",
       "eventId": "",
       "places": [],
-      "photoSourceUrl": "https://edesign.korea.ac.kr/93"
+      "photoSourceUrl": ""
     }
   ],
   "news": [
@@ -1683,7 +1683,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "태미경 석박사통합과정생이 복합 기후재난 취약성과 기후적응 공간의 불평등 구조를 분석하는 연구로 2026년도 이공분야 박사과정생 연구장려금 지원사업에 선정됐다.",
       "publication": "환경과조경",
       "photo": "assets/life/news/news-2026-tae-grant.png",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=175089860",
+      "sourceUrl": "",
       "externalUrl": "https://www.lak.co.kr/news/boardview.php?ca_id=1020b0&id=24087&order=f_wdate&page=4"
     },
     {
@@ -1694,7 +1694,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "라펜트는 전진형 교수의 인터뷰를 통해 건축과 조경의 관계, 사람이 살아가는 조건을 만드는 조경의 역할을 소개했다.",
       "publication": "라펜트",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=175089767",
+      "sourceUrl": "",
       "externalUrl": "https://18f2bfe3c0706e2d.kinxzone.com/Lafe/inews/news/news_view?news_seq=62327"
     },
     {
@@ -1705,7 +1705,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "기존 연구실 News에 2026 KU 에코업 북토크 《조경, 가까운 자연》 안내가 게시되었다.",
       "publication": "ELSDR",
       "photo": "assets/life/news/news-2026-book-talk.png",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=171080043",
+      "sourceUrl": "",
       "externalUrl": "https://koreaeco.re.kr/sub04/notice_view.php?seq=NOTI_0097"
     },
     {
@@ -1716,7 +1716,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "매일경제에 전진형 교수의 가로수와 조경의 가치에 관한 인터뷰가 소개되었다.",
       "publication": "매일경제",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=170309302",
+      "sourceUrl": "",
       "externalUrl": "https://www.mk.co.kr/news/society/11929676"
     },
     {
@@ -1727,7 +1727,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "전진형 교수의 신간 《조경, 가까운 자연》(21세기북스)의 출간과 조경이 도시인의 일상에 미치는 가치가 한국경제 기사에서 소개됐다.",
       "publication": "한국경제",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=170043051",
+      "sourceUrl": "",
       "externalUrl": "https://n.news.naver.com/article/015/0005223774"
     },
     {
@@ -1738,7 +1738,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "고대신문 인터뷰에서 해양 탄소흡수원과 바다숲·갯벌 복원, 기후위기 대응의 중요성을 다뤘다.",
       "publication": "고대신문",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=170043101",
+      "sourceUrl": "",
       "externalUrl": "https://www.kunews.ac.kr/news/articleView.html?idxno=43264"
     },
     {
@@ -1749,7 +1749,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "환경일보에 기후위기 정책의 전환과 회복탄력성, 지속가능성의 조화를 다룬 기사가 소개됐다.",
       "publication": "환경일보",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=132029493",
+      "sourceUrl": "",
       "externalUrl": ""
     },
     {
@@ -1760,7 +1760,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "연구실이 한국해양수산개발원(KMI)의 우리바다 현장연구 지원사업에 선정됐다. 전진형 교수를 책임자로 석영선·태미경·최호준이 참여하며 해안 리질리언스와 블루카본 자원 관리방안을 연구했다.",
       "publication": "ELSDR",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=17278982",
+      "sourceUrl": "",
       "externalUrl": "http://www.haesanews.com/news/articleView.html?idxno=110854"
     },
     {
@@ -1771,7 +1771,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "전진형 교수가 공동 역자로 참여한 《회복력 원칙》 출간을 기념해 2023년 5월 26일 고려대학교에서 자연기반해법과 회복력을 주제로 세미나가 열렸다.",
       "publication": "ELSDR",
       "photo": "assets/life/news/news-2023-resilience-book-seminar.png",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=15347940",
+      "sourceUrl": "",
       "externalUrl": ""
     },
     {
@@ -1782,7 +1782,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "KU TODAY는 전진형 교수의 리질리언스 연구와 지속가능한 성장에 관한 인터뷰를 소개했다.",
       "publication": "KU TODAY",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=11328556",
+      "sourceUrl": "",
       "externalUrl": "https://ibook.korea.ac.kr/Viewer/9FI7PBH8UNW9"
     },
     {
@@ -1793,7 +1793,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "전진형 교수는 《The Routledge Handbook of Sustainable Cities and Landscapes in the Pacific Rim》의 Water 분야 챕터 공동저자로 참여했다.",
       "publication": "ELSDR",
       "photo": "assets/life/news/news-2022-routledge.png",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=11004577",
+      "sourceUrl": "",
       "externalUrl": "https://www.routledge.com/The-Routledge-Handbook-of-Sustainable-Cities-and-Landscapes-in-the-Pacific/Yang-Taufen/p/book/9781003033530"
     },
     {
@@ -1804,7 +1804,7 @@ window.ELSDR_LIFE_RECORDS={
       "summary": "뉴스포스트는 고려대학교 오정리질리언스연구원의 이우균·전진형 교수 인터뷰를 통해 탄소중립과 회복탄력성 연구의 의미를 소개했다.",
       "publication": "뉴스포스트",
       "photo": "",
-      "sourceUrl": "https://edesign.korea.ac.kr/60/?bmode=view&idx=9523225",
+      "sourceUrl": "",
       "externalUrl": "http://www.newspost.kr/news/articleView.html?idxno=95400"
     }
   ]
